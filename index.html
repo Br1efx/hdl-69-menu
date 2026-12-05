@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="theme-color" content="#FAF7F2" id="themeColorMeta" />
+  <meta name="color-scheme" content="light dark" />
+  <title>海底捞完整菜单 · 6.9 折实时换算</title>
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --rail: #F3EDE4;
+      --surface-soft: #F5F0E8;
+      --surface-warm: #FDF1EE;
+      --border: rgba(31, 25, 21, 0.085);
+      --border-strong: rgba(31, 25, 21, 0.16);
+      --ink: #1E1916;
+      --ink-2: #5D5149;
+      --ink-3: #92857B;
+      --brand: #D63324;
+      --brand-deep: #B42518;
+      --brand-soft: rgba(214, 51, 36, 0.10);
+      --save: #187A48;
+      --save-soft: rgba(24, 122, 72, 0.11);
+      --warn: #B55E08;
+      --warn-soft: rgba(181, 94, 8, 0.11);
+      --shadow-dock: 0 10px 30px rgba(30, 25, 22, 0.22);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #131110;
+      --surface: #1C1917;
+      --rail: #171412;
+      --surface-soft: #26221F;
+      --surface-warm: #2A1B18;
+      --border: rgba(255, 245, 236, 0.085);
+      --border-strong: rgba(255, 245, 236, 0.16);
+      --ink: #F5EFEA;
+      --ink-2: #C0B4AA;
+      --ink-3: #877C73;
+      --brand: #F05444;
+      --brand-deep: #D83B2B;
+      --brand-soft: rgba(240, 84, 68, 0.16);
+      --save: #3DC67F;
+      --save-soft: rgba(61, 198, 127, 0.14);
+      --warn: #F2A53B;
+      --warn-soft: rgba(242, 165, 59, 0.15);
+      --shadow-dock: 0 12px 34px rgba(0, 0, 0, 0.52);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-tap-highlight-color: transparent;
+      -webkit-text-size-adjust: 100%;
+      overscroll-behavior: none;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      line-height: 1.4;
+    }
+
+    button, [role="button"] {
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    input, select {
+      font-family: inherit;
+      font-size: 16px;
+      color: var(--ink);
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.015em;
+    }
+
+    /* App Shell */
+    .app {
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      max-width: 1080px;
+      margin: 0 auto;
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    @media (min-width: 1081px) {
+      .app {
+        border-left: 1px solid var(--border);
+        border-right: 1px solid var(--border);
+      }
+    }
+
+    /* Compact Header */
+    .header {
+      flex-shrink: 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--brand);
+      color: #fff;
+      font-weight: 850;
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .title-wrap { min-width: 0; }
+
+    .title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .title-count {
+      font-size: 11.5px;
+      font-weight: 650;
+      color: var(--ink-3);
+    }
+
+    .live-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      width: 100%;
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--brand);
+      background: var(--surface-warm);
+      border: 1px solid rgba(214, 51, 36, 0.16);
+      padding: 5px 10px;
+      border-radius: 9px;
+      text-align: left;
+    }
+
+    .live-pill.on {
+      color: var(--save);
+      background: var(--save-soft);
+      border-color: rgba(24, 122, 72, 0.25);
+    }
+
+    .head-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .tool-btn {
+      height: 32px;
+      padding: 0 9px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 650;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 100ms var(--ease);
+    }
+
+    .tool-btn:active { transform: scale(0.95); }
+
+    /* Hero Discount Switcher Bar */
+    .switch-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .seg {
+      display: inline-flex;
+      background: var(--rail);
+      padding: 2.5px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 7.5px;
+      white-space: nowrap;
+      transition: background 120ms, color 120ms, transform 100ms var(--ease);
+    }
+
+    @media (min-width: 520px) {
+      .seg-btn { font-size: 13px; padding: 6px 12px; }
+    }
+
+    .seg-btn.active {
+      background: var(--brand);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(214, 51, 36, 0.28);
+    }
+
+    .seg-btn:active { transform: scale(0.96); }
+
+    .tier-select {
+      height: 33px;
+      padding: 0 6px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 12.5px;
+      font-weight: 650;
+      color: var(--ink-2);
+      outline: none;
+      max-width: 112px;
+    }
+
+    @media (min-width: 520px) {
+      .tier-select { max-width: none; padding: 0 10px; height: 35px; font-size: 13px; }
+    }
+
+    .search-wrap {
+      flex: 1;
+      min-width: 150px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      padding: 0 30px 0 30px;
+      outline: none;
+      font-size: 16px;
+    }
+
+    .search-input:focus { border-color: var(--brand); }
+
+    .search-ic {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 13px;
+      color: var(--ink-3);
+      pointer-events: none;
+    }
+
+    .search-x {
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 26px;
+      height: 26px;
+      border: none;
+      background: transparent;
+      color: var(--ink-3);
+      font-size: 16px;
+      display: none;
+      place-items: center;
+    }
+
+    .search-x.show { display: grid; }
+
+    /* Two-Column Real Menu Body */
+    .menu-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Left Category Rail */
+    .cat-rail {
+      width: 78px;
+      flex-shrink: 0;
+      background: var(--rail);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      padding: 6px 0 calc(90px + env(safe-area-inset-bottom, 0px));
+      scrollbar-width: none;
+    }
+
+    .cat-rail::-webkit-scrollbar { display: none; }
+
+    @media (min-width: 720px) {
+      .cat-rail { width: 156px; }
+    }
+
+    .cat-item {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      padding: 11px 6px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      position: relative;
+      font-size: 12.5px;
+      font-weight: 650;
+      white-space: nowrap;
+      transition: background 110ms, color 110ms;
+    }
+
+    .cat-ic { display: none; }
+
+    @media (min-width: 720px) {
+      .cat-item {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        text-align: left;
+        padding: 12px 14px;
+        font-size: 14px;
+      }
+      .cat-ic { display: inline; margin-right: 4px; }
+    }
+
+    .cat-item.active {
+      background: var(--surface);
+      color: var(--brand);
+      font-weight: 780;
+    }
+
+    .cat-item.active::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      bottom: 8px;
+      width: 3.5px;
+      border-radius: 0 4px 4px 0;
+      background: var(--brand);
+    }
+
+    .cat-badge {
+      font-size: 10.5px;
+      color: var(--ink-3);
+      font-weight: 600;
+    }
+
+    .cat-pick-dot {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 99px;
+      background: var(--brand);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 750;
+      display: grid;
+      place-items: center;
+    }
+
+    @media (min-width: 720px) {
+      .cat-pick-dot {
+        position: static;
+      }
+    }
+
+    /* Right Menu List */
+    .dish-pane {
+      flex: 1;
+      min-width: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .sec-head {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sec-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sec-rule {
+      font-size: 11.5px;
+      font-weight: 650;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .sec-rule.disc {
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+
+    .sec-rule.nodisc {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .sec-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 760px) {
+      .sec-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .dish-row {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: background 120ms;
+    }
+
+    @media (min-width: 760px) {
+      .dish-row:nth-child(odd) {
+        border-right: 1px solid var(--border);
+      }
+    }
+
+    .dish-row.picked {
+      background: var(--surface-warm);
+    }
+
+    .dish-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .dish-name {
+      font-size: 15px;
+      font-weight: 720;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1.5px 5.5px;
+      border-radius: 5px;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .badge-hot {
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+
+    .badge-nodisc {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .badge-free {
+      background: var(--save-soft);
+      color: var(--save);
+    }
+
+    .dish-desc {
+      font-size: 12px;
+      color: var(--ink-3);
+      margin-top: 1px;
+    }
+
+    /* Portions Price Matrix */
+    .portions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .portion-pill {
+      flex: 1 1 100%;
+      min-width: 0;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    @media (min-width: 520px) {
+      .portion-pill { flex: 1 1 140px; }
+    }
+
+    .dish-row.picked .portion-pill {
+      background: var(--surface);
+    }
+
+    .p-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .p-top {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .p-lbl {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+
+    .p-now {
+      font-size: 16px;
+      font-weight: 850;
+      color: var(--brand);
+    }
+
+    .p-now.orig-only {
+      color: var(--ink);
+    }
+
+    .p-now.free-only {
+      color: var(--save);
+    }
+
+    .p-orig-btn {
+      border: none;
+      background: transparent;
+      padding: 0;
+      font-size: 11.5px;
+      color: var(--ink-3);
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .p-orig-strike { text-decoration: line-through; }
+
+    .p-save {
+      font-size: 10.5px;
+      color: var(--save);
+      font-weight: 650;
+    }
+
+    /* Mini optional pick controls */
+    .pick-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .p-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      line-height: 1;
+      transition: transform 90ms var(--ease);
+    }
+
+    .p-btn.add {
+      border-color: rgba(214, 51, 36, 0.28);
+      color: var(--brand);
+      background: var(--surface);
+    }
+
+    .p-btn.add.has {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+    }
+
+    .p-btn:active { transform: scale(0.90); }
+
+    .p-qty {
+      min-width: 16px;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    @keyframes pricePop {
+      0% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+
+    .pop { animation: pricePop 220ms var(--ease); }
+
+    /* Optional Floating Pill (only appears when user picks >= 1 dish) */
+    .float-dock {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      max-width: 620px;
+      margin: 0 auto;
+      z-index: 40;
+      background: var(--ink);
+      color: var(--bg);
+      border-radius: 16px;
+      padding: 10px 12px 10px 15px;
+      box-shadow: var(--shadow-dock);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .float-dock.show { display: flex; }
+
+    .dock-left {
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .dock-price-line {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .dock-now {
+      font-size: 20px;
+      font-weight: 850;
+      color: #FF7869;
+    }
+
+    html[data-theme="dark"] .dock-now { color: var(--brand); }
+
+    .dock-old {
+      font-size: 12px;
+      opacity: 0.65;
+      text-decoration: line-through;
+    }
+
+    .dock-saved {
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(61, 198, 127, 0.2);
+      color: #6CE4A6;
+      padding: 1.5px 7px;
+      border-radius: 99px;
+    }
+
+    html[data-theme="dark"] .dock-saved { color: #166534; background: rgba(24, 122, 72, 0.16); }
+
+    .dock-sub {
+      font-size: 11.5px;
+      opacity: 0.78;
+      margin-top: 2px;
+    }
+
+    .dock-btn {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 11px;
+      border: none;
+      background: var(--brand);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 750;
+      flex-shrink: 0;
+      transition: transform 100ms var(--ease);
+    }
+
+    .dock-btn:active { transform: scale(0.95); }
+
+    /* Modal / Drawer */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 12, 10, 0.52);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .backdrop.open { display: flex; }
+
+    @media (min-width: 680px) {
+      .backdrop { align-items: center; padding: 20px; }
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 85dvh;
+      background: var(--surface);
+      border-radius: 20px 20px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    @media (min-width: 680px) {
+      .sheet { border-radius: 18px; }
+    }
+
+    .sheet-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sheet-title { margin: 0; font-size: 16px; font-weight: 800; }
+
+    .sheet-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      flex: 1;
+    }
+
+    .sheet-foot {
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+    }
+
+    .sheet-foot button { flex: 1; height: 42px; border-radius: 11px; font-weight: 700; font-size: 14px; }
+
+    .btn-outline {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .btn-fill {
+      border: none;
+      background: var(--brand);
+      color: #fff;
+    }
+
+    .receipt-box {
+      background: var(--bg);
+      border: 1px dashed var(--border-strong);
+      border-radius: 13px;
+      padding: 12px 14px;
+    }
+
+    .r-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px dotted var(--border);
+      font-size: 13.5px;
+    }
+
+    .r-row:last-child { border-bottom: none; }
+
+    .r-sec {
+      font-size: 12px;
+      font-weight: 750;
+      color: var(--ink-2);
+      margin: 10px 0 4px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .r-sec:first-child { margin-top: 0; }
+
+    .r-totals {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1.5px dashed var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 13.5px;
+    }
+
+    .r-kv { display: flex; justify-content: space-between; align-items: baseline; }
+
+    .diner-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: var(--surface-soft);
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%) translateY(8px);
+      background: var(--ink);
+      color: var(--bg);
+      padding: 8px 14px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 650;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 160ms, transform 160ms var(--ease);
+      z-index: 90;
+      white-space: nowrap;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .empty {
+      padding: 40px 16px;
+      text-align: center;
+      color: var(--ink-3);
+      font-size: 14px;
+    }
+
+    .sauce-rule-bar {
+      margin: 8px 12px 4px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+
+    .mini-toggle {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 8px;
+    }
+
+    .mini-toggle.on {
+      border-color: rgba(24, 122, 72, 0.35);
+      background: var(--save-soft);
+      color: var(--save);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .tool-btn:hover, .p-btn:not(.has):hover { background: var(--surface-soft); }
+      .cat-item:not(.active):hover { background: rgba(31, 25, 21, 0.04); }
+      .p-orig-btn:hover { color: var(--brand); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="head-row">
+        <div class="brand">
+          <div class="logo">捞</div>
+          <div class="title-wrap">
+            <h1 class="title">
+              <span>海底捞完整菜单</span>
+              <span class="title-count num" id="dishTotalTag">106道</span>
+            </h1>
+          </div>
+        </div>
+        <div class="head-tools">
+          <button class="tool-btn" id="ruleBtn" type="button">规则</button>
+          <button class="tool-btn" id="themeBtn" type="button" aria-label="切换夜间模式">🌙</button>
+        </div>
+      </div>
+
+      <button class="live-pill" id="liveRulePill" type="button">正在核对 6.9 折时段…</button>
+
+      <div class="switch-row">
+        <div class="seg" role="tablist" aria-label="菜单折扣切换">
+          <button class="seg-btn active" data-rate="0.69" type="button">6.9折</button>
+          <button class="seg-btn" data-rate="0.88" type="button">8.8折</button>
+          <button class="seg-btn" data-rate="1" type="button">原价</button>
+          <button class="seg-btn" id="customRateBtn" type="button">自定义</button>
+        </div>
+
+        <select class="tier-select" id="tierSelect" aria-label="门店城市价档">
+          <option value="1">标准店价</option>
+          <option value="1.1">一线商圈 +10%</option>
+          <option value="0.9">二三线 -10%</option>
+        </select>
+
+        <div class="search-wrap">
+          <span class="search-ic">🔍</span>
+          <input class="search-input" id="searchInput" type="search" placeholder="搜菜名：吊龙、毛肚、番茄、虾滑…" enterkeyhint="search" />
+          <button class="search-x" id="searchClear" type="button" aria-label="清空">×</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="menu-body">
+      <nav class="cat-rail" id="catRail" aria-label="菜单分类"></nav>
+      <main class="dish-pane" id="dishPane"></main>
+    </div>
+  </div>
+
+  <!-- Optional Bottom Pill (Hidden until user taps + on any dish) -->
+  <div class="float-dock" id="floatDock">
+    <div class="dock-left" id="openListArea" role="button" tabindex="0">
+      <div class="dock-price-line num">
+        <span class="dock-now" id="dockNow">¥0.00</span>
+        <span class="dock-old" id="dockOld">¥0.00</span>
+        <span class="dock-saved" id="dockSaved">省 ¥0</span>
+      </div>
+      <div class="dock-sub num" id="dockSub">已挑 0 样 · 点此看点单明细与 AA</div>
+    </div>
+    <button class="dock-btn" id="openListBtn" type="button">已挑清单</button>
+  </div>
+
+  <!-- Picked List Drawer -->
+  <div class="backdrop" id="listModal" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="listTitle">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="listTitle">已挑菜品预估清单</h2>
+        <button class="tool-btn" id="closeListBtn" type="button">关闭</button>
+      </div>
+      <div class="sheet-body">
+        <div class="diner-bar">
+          <span>AA 人数</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button class="p-btn" id="dinerMinus" type="button">−</button>
+            <span class="num" id="dinerNum" style="min-width:22px;text-align:center;">2</span>
+            <button class="p-btn" id="dinerPlus" type="button">+</button>
+          </div>
+        </div>
+        <div id="receiptWrap"></div>
+      </div>
+      <div class="sheet-foot">
+        <button class="btn-outline" id="clearPicksBtn" type="button" style="color:var(--brand);">清空已挑</button>
+        <button class="btn-fill" id="copyListBtn" type="button">复制菜单去点菜</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rules Modal -->
+  <div class="backdrop" id="rulesModal" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="rulesTitle">海底捞大学生 6.9 折规则要点</h2>
+        <button class="tool-btn" id="closeRulesBtn" type="button">知道了</button>
+      </div>
+      <div class="sheet-body" style="font-size:14px;color:var(--ink-2);line-height:1.65;">
+        <p style="margin-top:0;">• <strong style="color:var(--ink);">周末 6.9 折时间（今晚适用）</strong>：周六、周日仅限 <strong style="color:var(--brand);">凌晨 00:00–07:00</strong>；工作日为 14:00–17:00 及 22:00–次日 07:00。须 00:00 后开台并在时段内买单。</p>
+        <p>• <strong style="color:var(--ink);">哪些打折</strong>：锅底、绝大多数堂食荤素菜品、小吃主食均参与 6.9 折；小料台绝大多数门店随整单打折（本页可在「酒水小料」里一键切参折/原价）。</p>
+        <p>• <strong style="color:var(--ink);">哪些不打折</strong>：<strong style="color:var(--warn);">酒水、饮料（含自助饮料）、部分甜品、套餐及特价菜</strong>不参与 6.9 折，本菜单已自动标黄并按原价显示。</p>
+        <p>• <strong style="color:var(--ink);">买单条件</strong>：支付宝提前完成学信网认证领券，须由<strong style="color:var(--ink);">本人支付宝扫码买单</strong>，每桌限 1 张，单次最高优惠 1000 元。</p>
+        <p style="margin-bottom:0;">• <strong style="color:var(--ink);">关于门店价差</strong>：不同城市门店价格差约 ±10%，可用顶部「门店价档」整体微调，也可<strong style="color:var(--ink);">直接点任何菜的原价</strong>改成你桌上 iPad 的精确价格。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Discount / Edit Price Modal -->
+  <div class="backdrop" id="inputModal" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" style="max-width:390px;">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="inputModalTitle">修改价格</h2>
+        <button class="tool-btn" id="closeInputBtn" type="button">取消</button>
+      </div>
+      <div class="sheet-body" style="display:flex;flex-direction:column;gap:10px;">
+        <div id="inputModalDesc" style="font-size:13.5px;color:var(--ink-2);"></div>
+        <input id="modalTextInput" class="search-input num" style="padding:0 12px;height:42px;" type="text" inputmode="decimal" enterkeyhint="done" />
+      </div>
+      <div class="sheet-foot">
+        <button class="btn-outline" id="inputSecondaryBtn" type="button">恢复默认</button>
+        <button class="btn-fill" id="inputPrimaryBtn" type="button">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const CATEGORIES = [
+        { id: 'pot', name: '锅底', icon: '🍲', rule: '锅底全线参与折扣', discountable: true },
+        { id: 'laopai', name: '捞派特色', icon: '⭐', rule: '招牌必点 · 参与折扣', discountable: true },
+        { id: 'meat', name: '经典牛羊', icon: '🥩', rule: '半份约为整份 6 折 · 参与折扣', discountable: true },
+        { id: 'offal', name: '毛肚内脏', icon: '🥢', rule: '火锅灵魂 · 参与折扣', discountable: true },
+        { id: 'seafood', name: '海鲜丸滑', icon: '🦐', rule: '鲜滑爆汁 · 参与折扣', discountable: true },
+        { id: 'bean', name: '豆面制品', icon: '🧈', rule: '吸汁必备 · 参与折扣', discountable: true },
+        { id: 'mushroom', name: '菌菇拼盘', icon: '🍄', rule: '鲜香爽脆 · 参与折扣', discountable: true },
+        { id: 'root', name: '根茎海带', icon: '🥔', rule: '脆糯解腻 · 参与折扣', discountable: true },
+        { id: 'leaf', name: '时令绿叶', icon: '🥬', rule: '清口收尾 · 参与折扣', discountable: true },
+        { id: 'snack', name: '小吃甜品', icon: '🥟', rule: '小吃参折 · 部分甜品不参折', discountable: 'mixed' },
+        { id: 'staple', name: '主食粉面', icon: '🍜', rule: '碳水收尾 · 参与折扣', discountable: true },
+        { id: 'drink', name: '酒水小料', icon: '🥤', rule: '酒水饮料不参折 · 小料可切', discountable: 'mixed' }
+      ];
+
+      // Full Haidilao Mainland Reference Menu (100+ real dishes)
+      const MENU = [
+        // 1. 锅底 (13)
+        { id: 'p_water', cat: 'pot', name: '四宫格 · 清水锅', desc: '免费神器，拼 1~2 格付费锅最省钱', free: true, hot: true, disc: true, p: [['1格', 0]] },
+        { id: 'p_tomato4', cat: 'pot', name: '四宫格 · 招牌番茄锅', desc: '海底捞头牌，先来碗番茄牛肉粒汤', hot: true, disc: true, p: [['1格', 28]] },
+        { id: 'p_butter4', cat: 'pot', name: '四宫格 · 醇香牛油麻辣锅', desc: '浓郁辣香，涮毛肚鸭肠绝配', hot: true, disc: true, p: [['1格', 32]] },
+        { id: 'p_oil4', cat: 'pot', name: '四宫格 · 清油麻辣火锅', desc: '清爽麻辣不糊嘴', disc: true, p: [['1格', 30]] },
+        { id: 'p_sanxian4', cat: 'pot', name: '四宫格 · 三鲜火锅', desc: '猪骨鲜汤，涮海鲜虾滑最稳', disc: true, p: [['1格', 24]] },
+        { id: 'p_mush4', cat: 'pot', name: '四宫格 · 真香菌汤火锅', desc: '多种野山菌熬制，清香鲜甜', disc: true, p: [['1格', 25]] },
+        { id: 'p_pork4', cat: 'pot', name: '四宫格 · 胡椒猪肚鸡锅', desc: '暖胃白汤，宵夜喝汤舒服', disc: true, p: [['1格', 34]] },
+        { id: 'p_gold4', cat: 'pot', name: '四宫格 · 金汤酸菜/花胶鸡', desc: '酸爽开胃或浓稠金汤', disc: true, p: [['1格', 36]] },
+        { id: 'p_tomyum4', cat: 'pot', name: '四宫格 · 泰式冬阴功锅', desc: '酸辣柠檬草香气', disc: true, p: [['1格', 32]] },
+        { id: 'p_duo', cat: 'pot', name: '拼锅（鸳鸯双拼）', desc: '任意经典两味拼锅', disc: true, p: [['整锅', 78]] },
+        { id: 'p_tomato_all', cat: 'pot', name: '全锅 · 招牌番茄锅', desc: '单一大锅', disc: true, p: [['整锅', 68]] },
+        { id: 'p_butter_all', cat: 'pot', name: '全锅 · 牛油麻辣锅', desc: '单一大锅', disc: true, p: [['整锅', 76]] },
+        { id: 'p_sanxian_all', cat: 'pot', name: '全锅 · 三鲜/菌汤锅', desc: '单一大锅', disc: true, p: [['整锅', 62]] },
+
+        // 2. 捞派特色 (10)
+        { id: 'l_huaniu', cat: 'laopai', name: '捞派滑牛肉', desc: '腌制嫩滑，久煮不老', hot: true, disc: true, p: [['半份', 36], ['整份', 68]] },
+        { id: 'l_maodu', cat: 'laopai', name: '捞派脆脆毛肚', desc: '七上八下 15 秒，脆弹化渣', hot: true, disc: true, p: [['半份', 42], ['整份', 82]] },
+        { id: 'l_xiashua', cat: 'laopai', name: '招牌虾滑', desc: '大颗纯虾仁手打，Q 弹扎实', hot: true, disc: true, p: [['半份', 38], ['整份', 72]] },
+        { id: 'l_feiniu', cat: 'laopai', name: '捞派肥牛', desc: '经典肥瘦相间，奶香浓郁', hot: true, disc: true, p: [['半份', 36], ['整份', 68]] },
+        { id: 'l_yachang', cat: 'laopai', name: '捞派鸭肠', desc: '干净爽脆，烫 10 秒即食', disc: true, p: [['半份', 32], ['整份', 62]] },
+        { id: 'l_huanghou', cat: 'laopai', name: '捞派黄喉', desc: '厚切爽脆，咯吱作响', disc: true, p: [['半份', 32], ['整份', 62]] },
+        { id: 'l_basa', cat: 'laopai', name: '捞派巴沙鱼片', desc: '无刺极嫩，番茄锅天菜', hot: true, disc: true, p: [['半份', 22], ['整份', 42]] },
+        { id: 'l_douhua', cat: 'laopai', name: '捞派豆花', desc: '绵密细腻，必蘸干碟', disc: true, p: [['半份', 14], ['整份', 26]] },
+        { id: 'l_cuigu', cat: 'laopai', name: '捞派脆骨', desc: '脆骨肉香，耐嚼越吃越香', disc: true, p: [['半份', 28], ['整份', 54]] },
+        { id: 'l_nengyang', cat: 'laopai', name: '捞派秘制嫩羊肉', desc: '嫩滑无膻味', disc: true, p: [['半份', 36], ['整份', 68]] },
+
+        // 3. 经典牛羊 (11)
+        { id: 'm_diaolong', cat: 'meat', name: '鲜切吊龙伴', desc: '现切牛脊背，带淡淡奶香，涮 8 秒', hot: true, disc: true, p: [['半份', 38], ['整份', 72]] },
+        { id: 'm_chiren', cat: 'meat', name: '鲜切嫩牛肉 / 匙仁', desc: '精瘦细嫩，清汤辣锅都绝', disc: true, p: [['半份', 36], ['整份', 68]] },
+        { id: 'm_jingpin', cat: 'meat', name: '精品肥牛', desc: '经典人气肉卷', hot: true, disc: true, p: [['半份', 34], ['整份', 66]] },
+        { id: 'm_xuehua', cat: 'meat', name: '谷饲雪花肥牛', desc: '雪花纹理丰润，入口多汁', disc: true, p: [['半份', 42], ['整份', 80]] },
+        { id: 'm_xiangjian', cat: 'meat', name: '相间肥牛', desc: '性价比很高的常规肥牛', disc: true, p: [['半份', 30], ['整份', 58]] },
+        { id: 'm_mala', cat: 'meat', name: '麻辣滑牛肉', desc: '裹满干辣椒面，重口必点', disc: true, p: [['半份', 36], ['整份', 68]] },
+        { id: 'm_gaoyang', cat: 'meat', name: '草原羔羊肉', desc: '细嫩鲜甜，久煮不散', disc: true, p: [['半份', 34], ['整份', 66]] },
+        { id: 'm_yangjian', cat: 'meat', name: '新西兰 / 澳洲羊肩肉卷', desc: '肥瘦均衡，羊肉香浓', disc: true, p: [['半份', 32], ['整份', 62]] },
+        { id: 'm_niuwuhua', cat: 'meat', name: '呼伦贝尔肥牛卷', desc: '平价多肉首选', disc: true, p: [['半份', 28], ['整份', 54]] },
+        { id: 'm_zhujing', cat: 'meat', name: '鲜切猪颈肉 / 精品五花肉', desc: '脆弹脂香', disc: true, p: [['半份', 24], ['整份', 46]] },
+        { id: 'm_wucan', cat: 'meat', name: '大颗粒招牌午餐肉', desc: '肉感扎实，番茄辣锅百搭', hot: true, disc: true, p: [['半份', 22], ['整份', 42]] },
+
+        // 4. 毛肚内脏 (9)
+        { id: 'o_qianceng', cat: 'offal', name: '千层毛肚', desc: '挂汁拉满，爽脆不费牙', hot: true, disc: true, p: [['半份', 36], ['整份', 70]] },
+        { id: 'o_yaxue', cat: 'offal', name: '鲜嫩鸭血', desc: '冷锅下最嫩，丝滑无气孔', hot: true, disc: true, p: [['半份', 15], ['整份', 28]] },
+        { id: 'o_naohua', cat: 'offal', name: '猪脑花', desc: '红汤慢煮 15 分钟，绵密如豆腐', disc: true, p: [['半份', 18], ['整份', 34]] },
+        { id: 'o_echang', cat: 'offal', name: '冰脆鹅肠', desc: '比鸭肠更厚脆', disc: true, p: [['半份', 34], ['整份', 66]] },
+        { id: 'o_baiye', cat: 'offal', name: '鲜牛百叶', desc: '清脆利落', disc: true, p: [['半份', 30], ['整份', 58]] },
+        { id: 'o_junggan', cat: 'offal', name: '特色小郡肝（鸡胗）', desc: '脆嫩有嚼劲', disc: true, p: [['半份', 22], ['整份', 42]] },
+        { id: 'o_yaopian', cat: 'offal', name: '脆嫩腰片', desc: '去腥干净，配干碟香迷糊', disc: true, p: [['半份', 26], ['整份', 50]] },
+        { id: 'o_yashe', cat: 'offal', name: '卤香鸭舌', desc: '鲜嫩软糯', disc: true, p: [['半份', 28], ['整份', 54]] },
+        { id: 'o_fengzhua', cat: 'offal', name: '无骨鸭掌 / 耙鸡爪', desc: '煮耙脱骨吸满汤', disc: true, p: [['半份', 22], ['整份', 42]] },
+
+        // 5. 海鲜丸滑 (12)
+        { id: 's_heihuxia', cat: 'seafood', name: '黑虎虾滑', desc: '虾肉更紧实大块', hot: true, disc: true, p: [['半份', 40], ['整份', 76]] },
+        { id: 's_zhusunxia', cat: 'seafood', name: '竹荪虾滑', desc: '脆竹荪包满鲜虾滑，汤汁炸裂', hot: true, disc: true, p: [['半份', 36], ['整份', 68]] },
+        { id: 's_qingtianxia', cat: 'seafood', name: '鲜活黑虎虾 / 翡翠基围虾', desc: '可请服务员帮忙剥壳', disc: true, p: [['半份', 38], ['整份', 72]] },
+        { id: 's_youyu', cat: 'seafood', name: '深海鱿鱼须 / 墨鱼仔', desc: '脆弹鲜美', disc: true, p: [['半份', 24], ['整份', 46]] },
+        { id: 's_niuwa', cat: 'seafood', name: '鲜嫩牛蛙', desc: '蒜瓣肉紧实', disc: true, p: [['半份', 34], ['整份', 66]] },
+        { id: 's_niurouball', cat: 'seafood', name: '爆汁撒尿牛肉丸', desc: '弹牙多汁小心烫口', disc: true, p: [['半份', 24], ['整份', 46]] },
+        { id: 's_moyuball', cat: 'seafood', name: '手打墨鱼丸', desc: '能咬到脆墨鱼粒', disc: true, p: [['半份', 24], ['整份', 46]] },
+        { id: 's_baoxin', cat: 'seafood', name: '包心鱼丸 / 鱼籽虾滑丸', desc: '咬开爆鱼籽', disc: true, p: [['半份', 18], ['整份', 34]] },
+        { id: 's_zhishi', cat: 'seafood', name: '芝士年糕', desc: '软糯拉丝芝士心', hot: true, disc: true, p: [['半份', 15], ['整份', 28]] },
+        { id: 's_xieliu', cat: 'seafood', name: '蟹味棒（蟹柳）', desc: '煮散进番茄锅绝配', disc: true, p: [['半份', 14], ['整份', 26]] },
+        { id: 's_danjiao', cat: 'seafood', name: '黄金蛋饺', desc: '鲜肉蛋皮', disc: true, p: [['半份', 15], ['整份', 28]] },
+        { id: 's_anchun', cat: 'seafood', name: '鹌鹑蛋', desc: '一口一个停不下来', disc: true, p: [['半份', 12], ['整份', 22]] },
+
+        // 6. 豆面制品 (8)
+        { id: 'b_xianglin', cat: 'bean', name: '响铃卷（3秒铃铃卷）', desc: '下锅 3 秒吸汁封神，必点', hot: true, disc: true, p: [['半份', 14], ['整份', 26]] },
+        { id: 'b_xianfuzhu', cat: 'bean', name: '鲜腐竹', desc: '豆香浓郁，嫩滑吸汁', hot: true, disc: true, p: [['半份', 11], ['整份', 20]] },
+        { id: 'b_zhafuzhu', cat: 'bean', name: '炸腐竹', desc: '耐煮筋道', disc: true, p: [['半份', 13], ['整份', 24]] },
+        { id: 'b_doupi', cat: 'bean', name: '油豆皮 / 干豆腐皮', desc: '百搭素菜王者', disc: true, p: [['半份', 10], ['整份', 18]] },
+        { id: 'b_dongtofu', cat: 'bean', name: '冻豆腐', desc: '蜂窝海绵吸满汤汁', disc: true, p: [['半份', 11], ['整份', 20]] },
+        { id: 'b_qianye', cat: 'bean', name: '千页豆腐', desc: 'Q 弹爽滑', disc: true, p: [['半份', 11], ['整份', 20]] },
+        { id: 'b_xiantofu', cat: 'bean', name: '鲜豆腐 / 嫩豆腐', desc: '清甜滑嫩', disc: true, p: [['半份', 9], ['整份', 16]] },
+        { id: 'b_mianjin', cat: 'bean', name: '油面筋（塞虾滑神菜）', desc: '网红吃法：戳洞塞虾滑和鸡蛋液', hot: true, disc: true, p: [['半份', 11], ['整份', 20]] },
+
+        // 7. 菌菇拼盘 (6)
+        { id: 'u_pinpan', cat: 'mushroom', name: '鲜菌菇拼盘', desc: '一次尝齐多款鲜菌', disc: true, p: [['半份', 20], ['整份', 38]] },
+        { id: 'u_zhusun', cat: 'mushroom', name: '脆嫩竹荪', desc: '极品吸汤菌菇，鲜脆', disc: true, p: [['半份', 20], ['整份', 38]] },
+        { id: 'u_jinzhen', cat: 'mushroom', name: '金针菇', desc: '火锅常青树', hot: true, disc: true, p: [['半份', 12], ['整份', 22]] },
+        { id: 'u_xianggu', cat: 'mushroom', name: '鲜香菇 / 杏鲍菇', desc: '厚实多汁', disc: true, p: [['半份', 11], ['整份', 20]] },
+        { id: 'u_pinggu', cat: 'mushroom', name: '鲜平菇 / 绣球菌', desc: '清甜滑口', disc: true, p: [['半份', 11], ['整份', 20]] },
+        { id: 'u_muer', cat: 'mushroom', name: '东北黑木耳', desc: '爽脆弹口', disc: true, p: [['半份', 11], ['整份', 20]] },
+
+        // 8. 根茎海带 (8)
+        { id: 'r_tudou', cat: 'root', name: '土豆片', desc: '脆煮 1 分钟 / 粉糯煮 4 分钟', hot: true, disc: true, p: [['半份', 10], ['整份', 18]] },
+        { id: 'r_oupian', cat: 'root', name: '脆藕片', desc: '清甜脆爽', disc: true, p: [['半份', 11], ['整份', 20]] },
+        { id: 'r_gongcai', cat: 'root', name: '脆爽贡菜', desc: '嘎嘣脆响，辣锅神器', hot: true, disc: true, p: [['半份', 12], ['整份', 22]] },
+        { id: 'r_haidai', cat: 'root', name: '嫩海带苗', desc: '8 秒就熟，嫩滑无沙', hot: true, disc: true, p: [['半份', 11], ['整份', 20]] },
+        { id: 'r_moyu', cat: 'root', name: '魔芋丝', desc: '低卡弹牙，怎么煮不烂', disc: true, p: [['半份', 9], ['整份', 16]] },
+        { id: 'r_donggua', cat: 'root', name: '冬瓜 / 白萝卜', desc: '煮透清甜降火', disc: true, p: [['半份', 9], ['整份', 16]] },
+        { id: 'r_shanyao', cat: 'root', name: '铁棍山药 / 莴笋片', desc: '清脆或粉糯', disc: true, p: [['半份', 11], ['整份', 20]] },
+        { id: 'r_yumi', cat: 'root', name: '甜玉米段', desc: '清汤番茄锅越煮越甜', disc: true, p: [['半份', 11], ['整份', 20]] },
+
+        // 9. 时令绿叶 (6)
+        { id: 'v_wawa', cat: 'leaf', name: '娃娃菜', desc: '清甜不吸辣油，必点素菜', hot: true, disc: true, p: [['半份', 11], ['整份', 20]] },
+        { id: 'v_youmai', cat: 'leaf', name: '油麦菜 / 生菜', desc: '脆嫩爽口', disc: true, p: [['半份', 10], ['整份', 18]] },
+        { id: 'v_tonghao', cat: 'leaf', name: '嫩茼蒿', desc: '清香解腻，火锅绝配', disc: true, p: [['半份', 9], ['整份', 16]] },
+        { id: 'v_bocai', cat: 'leaf', name: '鲜菠菜', desc: '清汤烫几秒', disc: true, p: [['半份', 9], ['整份', 16]] },
+        { id: 'v_wandou', cat: 'leaf', name: '豌豆尖（季节限定）', desc: '极嫩清甜', disc: true, p: [['半份', 12], ['整份', 22]] },
+        { id: 'v_pinpan', cat: 'leaf', name: '蔬菜拼盘', desc: '3~4 种时蔬组合', disc: true, p: [['半份', 15], ['整份', 28]] },
+
+        // 10. 小吃甜品 (8)
+        { id: 'k_surou', cat: 'snack', name: '现炸四川小酥肉', desc: '外酥里嫩微麻，干吃烫锅皆可', hot: true, disc: true, p: [['半份', 20], ['整份', 36]] },
+        { id: 'k_ciba', cat: 'snack', name: '红糖糍粑', desc: '外脆内糯配黄豆粉，解辣神器', hot: true, disc: true, p: [['半份', 14], ['整份', 24]] },
+        { id: 'k_mantou', cat: 'snack', name: '金银小馒头', desc: '趁热蘸炼乳', disc: true, p: [['半份', 10], ['整份', 18]] },
+        { id: 'k_nangua', cat: 'snack', name: '香甜南瓜饼', desc: '软糯香甜', disc: true, p: [['半份', 10], ['整份', 18]] },
+        { id: 'k_youtiao', cat: 'snack', name: '脆炸小油条 / 茴香小油条', desc: '泡番茄或麻辣锅都很香', disc: true, p: [['半份', 10], ['整份', 18]] },
+        { id: 'k_bingfen', cat: 'snack', name: '手搓红糖冰粉 / 水果冰粉', desc: '甜品类一般不参与 6.9 折', disc: false, p: [['1份', 14]] },
+        { id: 'k_yangzhi', cat: 'snack', name: '杨枝甘露 / 慕斯甜品', desc: '甜品不参与 6.9 折', disc: false, p: [['1份', 16]] },
+        { id: 'k_xuebing', cat: 'snack', name: '草莓/抹茶绵绵冰', desc: '甜品不参与 6.9 折', disc: false, p: [['1份', 18]] },
+
+        // 11. 主食粉面 (6)
+        { id: 't_laomian', cat: 'staple', name: '捞派捞面', desc: '一根面 + 桌边甩面表演，必看', hot: true, disc: true, p: [['1根', 9]] },
+        { id: 't_kuanfen', cat: 'staple', name: '红薯宽粉', desc: '软糯顺滑挂汤', disc: true, p: [['半份', 10], ['整份', 18]] },
+        { id: 't_shaopi', cat: 'staple', name: '重庆火锅苕皮', desc: '糯叽叽卷肉吃', disc: true, p: [['半份', 11], ['整份', 20]] },
+        { id: 't_chaofan', cat: 'staple', name: '招牌蛋炒饭', desc: '粒粒分明，垫肚子稳', disc: true, p: [['1份', 18]] },
+        { id: 't_mifan', cat: 'staple', name: '五常米饭', desc: '番茄牛肉汤泡饭王者', disc: true, p: [['1碗', 5]] },
+        { id: 't_fangbian', cat: 'staple', name: '劲道方便面', desc: '宵夜灵魂主食', disc: true, p: [['1份', 7]] },
+
+        // 12. 酒水小料 (9)
+        { id: 'd_sauce', cat: 'drink', name: '自助小料台（含水果小菜牛肉粒）', desc: '按位收取 · 绝大部分门店随整单打折', hot: true, isSauce: true, disc: true, p: [['1位', 10]] },
+        { id: 'd_buffet', cat: 'drink', name: '自助饮料（酸梅汤 / 豆浆等）', desc: '无限畅饮 · 饮料不参与 6.9 折', disc: false, p: [['1位', 7]] },
+        { id: 'd_milktea', cat: 'drink', name: '海底捞现制奶茶 / 柠茶果茶', desc: '现制饮品不参与 6.9 折', disc: false, p: [['1杯', 15]] },
+        { id: 'd_suanmei', cat: 'drink', name: '冰镇酸梅汤 / 桂花酿（扎）', desc: '饮料不参与 6.9 折', disc: false, p: [['1扎', 22]] },
+        { id: 'd_yumi', cat: 'drink', name: '鲜榨热玉米汁（扎）', desc: '饮料不参与 6.9 折', disc: false, p: [['1扎', 28]] },
+        { id: 'd_soda', cat: 'drink', name: '可乐 / 雪碧 / 气泡水', desc: '饮料不参与 6.9 折', disc: false, p: [['1听', 6]] },
+        { id: 'd_craft1', cat: 'drink', name: '海底捞德式小麦精酿啤酒', desc: '酒水不参与 6.9 折', disc: false, p: [['1瓶', 19]] },
+        { id: 'd_craft2', cat: 'drink', name: '海底捞拉格 / 草莓果味精酿', desc: '酒水不参与 6.9 折', disc: false, p: [['1瓶', 18]] },
+        { id: 'd_beer', cat: 'drink', name: '乌苏 / 百威 / 青岛啤酒', desc: '酒水不参与 6.9 折', disc: false, p: [['1瓶', 15]] }
+      ];
+
+      const STORAGE_KEY = 'hdl_full_menu_v2';
+      const MAX_DISCOUNT_YUAN = 1000;
+
+      const defaultState = {
+        rate: 0.69,
+        customRate: 0.75,
+        tier: 1,
+        sauceDisc: true,
+        activeCat: 'pot',
+        search: '',
+        diners: 2,
+        picks: {},          // `${id}::${pIdx}` -> qty
+        overrides: {},      // `${id}::${pIdx}` -> custom original price
+        theme: null
+      };
+
+      let state = loadState();
+      let modalMode = null; // { type: 'price', key, name, def } | { type: 'rate' }
+      let popFlag = false;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return structuredClone(defaultState);
+          return { ...structuredClone(defaultState), ...JSON.parse(raw) };
+        } catch {
+          return structuredClone(defaultState);
+        }
+      }
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      }
+
+      function r2(n) { return Math.round((n + Number.EPSILON) * 100) / 100; }
+
+      function fmtMenu(n) {
+        const v = r2(n);
+        if (v === 0) return '免费';
+        return Number.isInteger(v) ? '¥' + v : '¥' + v.toFixed(1).replace(/\.0$/, '');
+      }
+
+      function fmtExact(n) { return '¥' + r2(n).toFixed(2); }
+
+      function rateText(r) {
+        if (r >= 0.999) return '原价';
+        const z = r2(r * 10);
+        return (Number.isInteger(z) ? z : z.toFixed(1)) + '折';
+      }
+
+      function isItemDiscountable(item) {
+        if (item.isSauce) return state.sauceDisc;
+        return item.disc;
+      }
+
+      function getOrigPrice(item, pIdx) {
+        const key = `${item.id}::${pIdx}`;
+        if (typeof state.overrides[key] === 'number') return state.overrides[key];
+        const base = item.p[pIdx][1];
+        if (base === 0) return 0;
+        return Math.round(base * state.tier);
+      }
+
+      function applyTheme() {
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const resolved = state.theme || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', resolved);
+        document.getElementById('themeColorMeta').setAttribute('content', resolved === 'dark' ? '#131110' : '#FAF7F2');
+        document.getElementById('themeBtn').textContent = resolved === 'dark' ? '☀️' : '🌙';
+      }
+
+      function updateClock() {
+        const now = new Date();
+        const day = now.getDay();
+        const mins = now.getHours() * 60 + now.getMinutes();
+        const isWeekend = (day === 0 || day === 6);
+        const pill = document.getElementById('liveRulePill');
+        let on = false, txt = '';
+
+        if (isWeekend) {
+          if (mins < 420) {
+            on = true;
+            const left = 420 - mins;
+            txt = `6.9折生效中 · 距07:00剩${Math.floor(left / 60)}时${left % 60}分`;
+          } else if (day === 6) {
+            const toMid = 1440 - mins;
+            const h = Math.floor(toMid / 60), m = toMid % 60;
+            txt = `距00:00享6.9折剩 ${h > 0 ? h + '时' : ''}${m}分 · 0点后再开台`;
+          } else {
+            txt = `周日白天可用8.8折 · 下波6.9折周一14:00`;
+          }
+        } else {
+          if ((mins >= 840 && mins < 1020) || mins >= 1320 || mins < 420) {
+            on = true;
+            txt = `工作日 6.9折生效中 · 需本人支付宝买单`;
+          } else {
+            const target = mins < 840 ? 840 : 1320;
+            const left = target - mins;
+            txt = `距${mins < 840 ? '14:00' : '22:00'} 6.9折剩${Math.floor(left / 60)}时${left % 60}分`;
+          }
+        }
+        pill.classList.toggle('on', on);
+        pill.textContent = txt;
+      }
+
+      function computePicks() {
+        let discOrig = 0, nonDiscOrig = 0, totalQty = 0;
+        const discLines = [], nonDiscLines = [];
+
+        for (const item of MENU) {
+          item.p.forEach((po, idx) => {
+            const key = `${item.id}::${idx}`;
+            const qty = state.picks[key] || 0;
+            if (qty <= 0) return;
+            totalQty += qty;
+            const unit = getOrigPrice(item, idx);
+            const orig = r2(unit * qty);
+            const discOk = isItemDiscountable(item);
+            const line = { key, name: item.name, label: po[0], unit, qty, orig, discOk };
+            if (discOk) {
+              discOrig = r2(discOrig + orig);
+              discLines.push(line);
+            } else {
+              nonDiscOrig = r2(nonDiscOrig + orig);
+              nonDiscLines.push(line);
+            }
+          });
+        }
+
+        const totalOrig = r2(discOrig + nonDiscOrig);
+        const rawSaved = state.rate < 1 ? r2(discOrig * (1 - state.rate)) : 0;
+        const capHit = rawSaved > MAX_DISCOUNT_YUAN;
+        const saved = Math.min(rawSaved, MAX_DISCOUNT_YUAN);
+        const pay = r2(totalOrig - saved);
+        const diners = Math.max(1, state.diners);
+        const per = r2(pay / diners);
+
+        return { discOrig, nonDiscOrig, totalOrig, saved, capHit, pay, per, totalQty, discLines, nonDiscLines };
+      }
+
+      function renderHeaderControls() {
+        document.getElementById('dishTotalTag').textContent = `${MENU.length}道菜`;
+        document.getElementById('tierSelect').value = String(state.tier);
+
+        const isPreset = [0.69, 0.88, 1].includes(state.rate);
+        document.querySelectorAll('.seg-btn[data-rate]').forEach(btn => {
+          btn.classList.toggle('active', Number(btn.dataset.rate) === state.rate);
+        });
+        const cBtn = document.getElementById('customRateBtn');
+        cBtn.classList.toggle('active', !isPreset);
+        cBtn.textContent = !isPreset ? rateText(state.rate) : '自定义';
+      }
+
+      function renderRail() {
+        const rail = document.getElementById('catRail');
+        const catPicks = {};
+        for (const item of MENU) {
+          let c = 0;
+          item.p.forEach((_, idx) => c += (state.picks[`${item.id}::${idx}`] || 0));
+          if (c > 0) catPicks[item.cat] = (catPicks[item.cat] || 0) + c;
+        }
+
+        rail.innerHTML = CATEGORIES.map(cat => {
+          const cnt = MENU.filter(x => x.cat === cat.id).length;
+          const pCnt = catPicks[cat.id] || 0;
+          return `
+            <button class="cat-item ${state.activeCat === cat.id ? 'active' : ''}" data-cat="${cat.id}" type="button">
+              <span><span class="cat-ic">${cat.icon}</span>${cat.name}</span>
+              ${pCnt > 0 ? `<span class="cat-pick-dot num">${pCnt}</span>` : `<span class="cat-badge num">${cnt}道</span>`}
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderMenu() {
+        const pane = document.getElementById('dishPane');
+        const q = state.search.trim().toLowerCase();
+        const r = state.rate;
+        const rLabel = rateText(r);
+
+        let html = '';
+        let shownTotal = 0;
+
+        for (const cat of CATEGORIES) {
+          const items = MENU.filter(item => {
+            if (item.cat !== cat.id) return false;
+            if (!q) return true;
+            return item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || cat.name.includes(q);
+          });
+          if (items.length === 0) continue;
+          shownTotal += items.length;
+
+          const ruleClass = cat.discountable === false ? 'nodisc' : 'disc';
+          const secRuleText = cat.id === 'drink'
+            ? '酒水不参折'
+            : (r < 1 ? `${rLabel}实价` : '原价');
+
+          html += `<section class="cat-sec" id="sec-${cat.id}" data-sec="${cat.id}">`;
+          html += `
+            <div class="sec-head">
+              <div class="sec-title"><span>${cat.icon} ${cat.name}</span><span style="font-size:11.5px;color:var(--ink-3);font-weight:600;">${items.length}道</span></div>
+              <span class="sec-rule ${ruleClass}">${secRuleText}</span>
+            </div>
+          `;
+
+          if (cat.id === 'drink') {
+            html += `
+              <div class="sauce-rule-bar">
+                <span>自助小料台绝大多数门店随整单打折，个别店除外：</span>
+                <button class="mini-toggle ${state.sauceDisc ? 'on' : ''}" id="sauceDiscToggle" type="button">
+                  ${state.sauceDisc ? '小料参折 ✓' : '小料按原价'}
+                </button>
+              </div>
+            `;
+          }
+
+          html += `<div class="sec-grid">`;
+          for (const item of items) {
+            const discOk = isItemDiscountable(item);
+            const itemPicked = item.p.some((_, idx) => (state.picks[`${item.id}::${idx}`] || 0) > 0);
+
+            const portionsHtml = item.p.map((po, idx) => {
+              const key = `${item.id}::${idx}`;
+              const qty = state.picks[key] || 0;
+              const orig = getOrigPrice(item, idx);
+              const showDisc = discOk && r < 1 && orig > 0;
+              const now = showDisc ? r2(orig * r) : orig;
+              const save = showDisc ? r2(orig - now) : 0;
+              const isEdited = typeof state.overrides[key] === 'number';
+
+              return `
+                <div class="portion-pill">
+                  <div class="p-info num">
+                    <div class="p-top">
+                      <span class="p-lbl">${po[0]}</span>
+                      <span class="p-now ${orig === 0 ? 'free-only' : (showDisc ? '' : 'orig-only')} ${popFlag ? 'pop' : ''}">${orig === 0 ? '免费' : fmtMenu(now)}</span>
+                      ${showDisc ? `<span class="p-save">省${fmtMenu(save).replace('¥', '')}</span>` : ''}
+                    </div>
+                    <button class="p-orig-btn" data-edit="${key}" data-ename="${item.name}（${po[0]}）" data-edef="${po[1]}" type="button" title="点击修改为本店 iPad 原价">
+                      <span class="${showDisc ? 'p-orig-strike' : ''}">${orig === 0 ? '免费' : '原价 ' + fmtMenu(orig)}</span>
+                      <span>${isEdited ? '★' : '✎'}</span>
+                    </button>
+                  </div>
+                  <div class="pick-ctrl">
+                    ${qty > 0 ? `<button class="p-btn" data-pick="-1" data-key="${key}" type="button" aria-label="减一份">−</button><span class="p-qty num">${qty}</span>` : ''}
+                    <button class="p-btn add ${qty > 0 ? 'has' : ''}" data-pick="1" data-key="${key}" type="button" aria-label="挑一份">+</button>
+                  </div>
+                </div>
+              `;
+            }).join('');
+
+            html += `
+              <article class="dish-row ${itemPicked ? 'picked' : ''}">
+                <div class="dish-top">
+                  <div>
+                    <div class="dish-name">
+                      <span>${item.name}</span>
+                      ${item.hot ? '<span class="badge badge-hot">招牌</span>' : ''}
+                      ${item.free ? '<span class="badge badge-free">免费</span>' : ''}
+                      ${!discOk ? '<span class="badge badge-nodisc">不参折</span>' : ''}
+                    </div>
+                    <div class="dish-desc">${item.desc}</div>
+                  </div>
+                </div>
+                <div class="portions">${portionsHtml}</div>
+              </article>
+            `;
+          }
+          html += `</div></section>`;
+        }
+
+        if (shownTotal === 0) {
+          html = `<div class="empty">没搜到相关菜品，换个简称试试（比如「肥牛」「毛肚」「土豆」「虾滑」）</div>`;
+        }
+
+        pane.innerHTML = html;
+        popFlag = false;
+      }
+
+      function renderDock() {
+        const t = computePicks();
+        const dock = document.getElementById('floatDock');
+        dock.classList.toggle('show', t.totalQty > 0);
+        if (t.totalQty === 0) return;
+
+        document.getElementById('dockNow').textContent = fmtExact(t.pay);
+        const oldEl = document.getElementById('dockOld');
+        const savEl = document.getElementById('dockSaved');
+        if (t.saved > 0) {
+          oldEl.style.display = 'inline';
+          oldEl.textContent = fmtExact(t.totalOrig);
+          savEl.style.display = 'inline';
+          savEl.textContent = `省 ${fmtMenu(t.saved)}`;
+        } else {
+          oldEl.style.display = 'none';
+          savEl.style.display = 'none';
+        }
+        document.getElementById('dockSub').textContent = `已挑 ${t.totalQty} 份 · ${state.diners}人AA约 ${fmtExact(t.per)}/人${t.capHit ? '（已达¥1000上限）' : ''}`;
+      }
+
+      function renderReceiptModal() {
+        const t = computePicks();
+        document.getElementById('dinerNum').textContent = state.diners;
+        const wrap = document.getElementById('receiptWrap');
+        if (t.totalQty === 0) {
+          wrap.innerHTML = `<div class="empty">还没挑选菜品，点菜单里的 + 就能把想吃的记进来</div>`;
+          return;
+        }
+        const rLabel = rateText(state.rate);
+        const rowHtml = (l, disc) => {
+          const pay = disc && state.rate < 1 ? r2(l.orig * state.rate) : l.orig;
+          return `
+            <div class="r-row num">
+              <div>
+                <div><strong>${l.name}</strong> <span style="color:var(--ink-3);font-size:12px;">${l.label} × ${l.qty}</span></div>
+              </div>
+              <div style="text-align:right;flex-shrink:0;">
+                <span style="font-weight:800;color:${disc && state.rate < 1 ? 'var(--brand)' : 'var(--ink)'};">${fmtExact(pay)}</span>
+                ${disc && state.rate < 1 && l.orig > 0 ? `<span style="margin-left:5px;font-size:11.5px;color:var(--ink-3);text-decoration:line-through;">${fmtMenu(l.orig)}</span>` : ''}
+              </div>
+            </div>
+          `;
+        };
+
+        let html = `<div class="receipt-box">`;
+        if (t.discLines.length) {
+          html += `<div class="r-sec"><span>参折菜品（${rLabel}）</span><span class="num">原价 ${fmtExact(t.discOrig)}</span></div>`;
+          html += t.discLines.map(l => rowHtml(l, true)).join('');
+        }
+        if (t.nonDiscLines.length) {
+          html += `<div class="r-sec" style="margin-top:12px;"><span>不参折项（原价）</span><span class="num">${fmtExact(t.nonDiscOrig)}</span></div>`;
+          html += t.nonDiscLines.map(l => rowHtml(l, false)).join('');
+        }
+        html += `
+          <div class="r-totals num">
+            <div class="r-kv"><span>折前总原价</span><span>${fmtExact(t.totalOrig)}</span></div>
+            <div class="r-kv" style="color:var(--save);font-weight:750;"><span>${rLabel}立省${t.capHit ? '（封顶¥1000）' : ''}</span><span>− ${fmtExact(t.saved)}</span></div>
+            <div class="r-kv" style="font-size:18px;font-weight:850;color:var(--brand);margin-top:4px;"><span>预计实付</span><span>${fmtExact(t.pay)}</span></div>
+            <div class="r-kv" style="font-weight:750;"><span>${state.diners} 人 AA 人均</span><span>${fmtExact(t.per)} / 人</span></div>
+          </div>
+        </div>`;
+        wrap.innerHTML = html;
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove('show'), 2000);
+      }
+
+      function toggleModal(id, open) {
+        const el = document.getElementById(id);
+        el.classList.toggle('open', open);
+        el.setAttribute('aria-hidden', open ? 'false' : 'true');
+      }
+
+      function renderAll(withPop = false) {
+        popFlag = withPop;
+        renderHeaderControls();
+        renderRail();
+        renderMenu();
+        renderDock();
+        saveState();
+      }
+
+      // Events: Discount Switcher
+      document.querySelectorAll('.seg-btn[data-rate]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.rate = Number(btn.dataset.rate);
+          renderAll(true);
+          showToast(`整份菜单已切换为「${rateText(state.rate)}」`);
+        });
+      });
+
+      document.getElementById('customRateBtn').addEventListener('click', () => {
+        modalMode = { type: 'rate' };
+        document.getElementById('inputModalTitle').textContent = '自定义菜单折扣';
+        document.getElementById('inputModalDesc').textContent = '输入几折（例如 7.5 表示 7.5 折，8.5 表示 8.5 折）：';
+        document.getElementById('inputSecondaryBtn').textContent = '切回 6.9 折';
+        const inp = document.getElementById('modalTextInput');
+        inp.value = String(r2(state.customRate * 10));
+        toggleModal('inputModal', true);
+        setTimeout(() => { inp.focus(); inp.select(); }, 40);
+      });
+
+      document.getElementById('tierSelect').addEventListener('change', e => {
+        state.tier = Number(e.target.value);
+        renderAll(true);
+      });
+
+      // Search
+      const sInp = document.getElementById('searchInput');
+      const sClr = document.getElementById('searchClear');
+      sInp.addEventListener('input', () => {
+        state.search = sInp.value;
+        sClr.classList.toggle('show', state.search.length > 0);
+        renderMenu();
+      });
+      sClr.addEventListener('click', () => {
+        state.search = '';
+        sInp.value = '';
+        sClr.classList.remove('show');
+        renderMenu();
+      });
+
+      // Category Rail Click -> Smooth Scroll Right Pane
+      document.getElementById('catRail').addEventListener('click', e => {
+        const btn = e.target.closest('[data-cat]');
+        if (!btn) return;
+        const catId = btn.dataset.cat;
+        if (state.search) {
+          state.search = '';
+          sInp.value = '';
+          sClr.classList.remove('show');
+          renderMenu();
+        }
+        state.activeCat = catId;
+        renderRail();
+        const target = document.getElementById('sec-' + catId);
+        if (target) {
+          const pane = document.getElementById('dishPane');
+          pane.scrollTo({ top: target.offsetTop, behavior: 'smooth' });
+        }
+      });
+
+      // Scroll Spy on Dish Pane
+      const dishPane = document.getElementById('dishPane');
+      let spyTick = false;
+      dishPane.addEventListener('scroll', () => {
+        if (spyTick || state.search) return;
+        spyTick = true;
+        requestAnimationFrame(() => {
+          spyTick = false;
+          const top = dishPane.scrollTop + 28;
+          const secs = dishPane.querySelectorAll('.cat-sec');
+          let current = state.activeCat;
+          for (const s of secs) {
+            if (s.offsetTop <= top) current = s.dataset.sec;
+            else break;
+          }
+          if (current !== state.activeCat) {
+            state.activeCat = current;
+            renderRail();
+          }
+        });
+      }, { passive: true });
+
+      // Dish Pane Delegation (+ / - / Edit Price / Sauce Disc Toggle)
+      dishPane.addEventListener('click', e => {
+        if (e.target.closest('#sauceDiscToggle')) {
+          state.sauceDisc = !state.sauceDisc;
+          renderAll(true);
+          showToast(state.sauceDisc ? '小料台已设为参与折扣' : '小料台已设为按原价算');
+          return;
+        }
+        const pickBtn = e.target.closest('[data-pick]');
+        if (pickBtn) {
+          const key = pickBtn.dataset.key;
+          const delta = Number(pickBtn.dataset.pick);
+          const next = Math.max(0, (state.picks[key] || 0) + delta);
+          if (next === 0) delete state.picks[key];
+          else state.picks[key] = next;
+          // Preserve scroll position
+          const st = dishPane.scrollTop;
+          renderRail();
+          renderMenu();
+          dishPane.scrollTop = st;
+          renderDock();
+          saveState();
+          return;
+        }
+        const editBtn = e.target.closest('[data-edit]');
+        if (editBtn) {
+          const key = editBtn.dataset.edit;
+          const name = editBtn.dataset.ename;
+          const def = Number(editBtn.dataset.edef);
+          const cur = typeof state.overrides[key] === 'number' ? state.overrides[key] : Math.round(def * state.tier);
+          modalMode = { type: 'price', key, name, def };
+          document.getElementById('inputModalTitle').textContent = '改为本店 iPad 原价';
+          document.getElementById('inputModalDesc').textContent = `${name}（默认参考原价 ¥${def}）`;
+          document.getElementById('inputSecondaryBtn').textContent = '恢复参考价';
+          const inp = document.getElementById('modalTextInput');
+          inp.value = String(cur);
+          toggleModal('inputModal', true);
+          setTimeout(() => { inp.focus(); inp.select(); }, 40);
+        }
+      });
+
+      // Theme & Rules
+      document.getElementById('themeBtn').addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme');
+        state.theme = cur === 'dark' ? 'light' : 'dark';
+        applyTheme();
+        saveState();
+      });
+
+      document.getElementById('ruleBtn').addEventListener('click', () => toggleModal('rulesModal', true));
+      document.getElementById('liveRulePill').addEventListener('click', () => toggleModal('rulesModal', true));
+      document.getElementById('closeRulesBtn').addEventListener('click', () => toggleModal('rulesModal', false));
+      document.getElementById('rulesModal').addEventListener('click', e => {
+        if (e.target.id === 'rulesModal') toggleModal('rulesModal', false);
+      });
+
+      // Picked List Modal
+      function openList() {
+        renderReceiptModal();
+        toggleModal('listModal', true);
+      }
+      document.getElementById('openListBtn').addEventListener('click', openList);
+      document.getElementById('openListArea').addEventListener('click', openList);
+      document.getElementById('closeListBtn').addEventListener('click', () => toggleModal('listModal', false));
+      document.getElementById('listModal').addEventListener('click', e => {
+        if (e.target.id === 'listModal') toggleModal('listModal', false);
+      });
+
+      document.getElementById('dinerMinus').addEventListener('click', () => {
+        if (state.diners > 1) { state.diners--; renderDock(); renderReceiptModal(); saveState(); }
+      });
+      document.getElementById('dinerPlus').addEventListener('click', () => {
+        if (state.diners < 20) { state.diners++; renderDock(); renderReceiptModal(); saveState(); }
+      });
+
+      document.getElementById('clearPicksBtn').addEventListener('click', () => {
+        state.picks = {};
+        toggleModal('listModal', false);
+        renderAll(false);
+        showToast('已清空已挑菜品');
+      });
+
+      document.getElementById('copyListBtn').addEventListener('click', async () => {
+        const t = computePicks();
+        const rLabel = rateText(state.rate);
+        const lines = [`🍲 海底捞 ${rLabel} 备选点单（${state.diners}人）`, '──────────'];
+        t.discLines.forEach(l => {
+          const pay = state.rate < 1 ? r2(l.orig * state.rate) : l.orig;
+          lines.push(`· ${l.name}（${l.label}×${l.qty}）→ ${fmtExact(pay)}`);
+        });
+        if (t.nonDiscLines.length) {
+          lines.push('【不参折项】');
+          t.nonDiscLines.forEach(l => lines.push(`· ${l.name}（${l.label}×${l.qty}）→ ${fmtExact(l.orig)}`));
+        }
+        lines.push('──────────');
+        lines.push(`折前原价：${fmtExact(t.totalOrig)}  |  ${rLabel}立省：-${fmtExact(t.saved)}`);
+        lines.push(`预计实付：${fmtExact(t.pay)}（${state.diners}人AA：${fmtExact(t.per)}/人）`);
+        const txt = lines.join('\n');
+        try { await navigator.clipboard.writeText(txt); } catch {
+          const ta = document.createElement('textarea');
+          ta.value = txt; document.body.appendChild(ta); ta.select();
+          document.execCommand('copy'); document.body.removeChild(ta);
+        }
+        showToast('已复制点单清单');
+      });
+
+      // Input Modal (Custom Rate / Price Override)
+      function confirmInputModal() {
+        if (!modalMode) return;
+        const val = parseFloat(document.getElementById('modalTextInput').value.replace(/[^\d.]/g, ''));
+        if (modalMode.type === 'rate') {
+          if (!isFinite(val) || val <= 0 || val > 10) {
+            showToast('请输入 0.1 ~ 10 之间的折扣数字（如 7.5）');
+            return;
+          }
+          state.customRate = r2(val / 10);
+          state.rate = state.customRate;
+          toggleModal('inputModal', false);
+          renderAll(true);
+          showToast(`整份菜单已切换为「${rateText(state.rate)}」`);
+        } else {
+          if (!isFinite(val) || val < 0) {
+            showToast('请输入有效价格');
+            return;
+          }
+          state.overrides[modalMode.key] = r2(val);
+          toggleModal('inputModal', false);
+          const st = dishPane.scrollTop;
+          renderAll(true);
+          dishPane.scrollTop = st;
+          showToast(`已改为本店原价 ${fmtMenu(val)}`);
+        }
+      }
+
+      document.getElementById('inputPrimaryBtn').addEventListener('click', confirmInputModal);
+      document.getElementById('modalTextInput').addEventListener('keydown', e => {
+        if (e.key === 'Enter') confirmInputModal();
+      });
+      document.getElementById('inputSecondaryBtn').addEventListener('click', () => {
+        if (!modalMode) return;
+        if (modalMode.type === 'rate') {
+          state.rate = 0.69;
+          toggleModal('inputModal', false);
+          renderAll(true);
+        } else {
+          delete state.overrides[modalMode.key];
+          toggleModal('inputModal', false);
+          const st = dishPane.scrollTop;
+          renderAll(true);
+          dishPane.scrollTop = st;
+          showToast('已恢复默认参考价');
+        }
+      });
+      document.getElementById('closeInputBtn').addEventListener('click', () => toggleModal('inputModal', false));
+      document.getElementById('inputModal').addEventListener('click', e => {
+        if (e.target.id === 'inputModal') toggleModal('inputModal', false);
+      });
+
+      // Init
+      applyTheme();
+      updateClock();
+      setInterval(updateClock, 30000);
+      renderAll(false);
+    })();
+  </script>
+</body>
+</html>
