@@ -1178,6 +1178,166 @@
       font-weight: 750;
     }
 
+    /* Guide 4-Tab Bar & Cards */
+    .guide-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 8px 12px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .g-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 4px;
+      border-radius: 9px;
+      white-space: nowrap;
+      transition: background 110ms, color 110ms;
+    }
+
+    .g-tab.active {
+      background: var(--surface);
+      color: var(--brand);
+      border-color: rgba(214, 51, 36, 0.22);
+      box-shadow: 0 2px 6px rgba(30, 25, 22, 0.06);
+    }
+
+    .combo-card {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .combo-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .combo-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .combo-price-tag {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .combo-items-text {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      line-height: 1.55;
+    }
+
+    .combo-apply-btn {
+      width: 100%;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid rgba(214, 51, 36, 0.3);
+      background: var(--surface);
+      color: var(--brand);
+      font-size: 13px;
+      font-weight: 750;
+      transition: transform 90ms var(--ease), background 110ms;
+    }
+
+    .combo-apply-btn:active { transform: scale(0.98); background: var(--surface-warm); }
+
+    .pill-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 6px;
+      scrollbar-width: none;
+    }
+
+    .pill-tabs::-webkit-scrollbar { display: none; }
+
+    .p-tab {
+      flex-shrink: 0;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 99px;
+    }
+
+    .p-tab.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+    }
+
+    .hack-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 12px;
+      margin-bottom: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .hack-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .hack-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      white-space: nowrap;
+    }
+
+    .hack-body {
+      font-size: 12.8px;
+      color: var(--ink-2);
+      line-height: 1.55;
+    }
+
+    .freebie-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .freebie-chip {
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--save);
+      background: var(--save-soft);
+      padding: 4px 9px;
+      border-radius: 8px;
+    }
+
     @media (hover: hover) and (pointer: fine) {
       .tool-btn:hover, .p-btn:not(.has):hover { background: var(--surface-soft); }
       .cat-item:not(.active):hover { background: rgba(31, 25, 21, 0.04); }
@@ -1199,7 +1359,7 @@
           </div>
         </div>
         <div class="head-tools">
-          <button class="tool-btn" id="diyTopBtn" type="button" style="border-color:rgba(214,51,36,0.32);color:var(--brand);background:var(--surface-warm);">🧪 调锅</button>
+          <button class="tool-btn" id="diyTopBtn" type="button" style="border-color:rgba(214,51,36,0.32);color:var(--brand);background:var(--surface-warm);">✨ 攻略</button>
           <button class="tool-btn" id="ruleBtn" type="button">规则</button>
           <button class="tool-btn" id="themeBtn" type="button" aria-label="切换夜间模式">🌙</button>
         </div>
@@ -1273,20 +1433,26 @@
     </div>
   </div>
 
-  <!-- DIY Pot Drawer -->
+  <!-- Super Guide & DIY Drawer -->
   <div class="backdrop" id="diyModal" aria-hidden="true">
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="diyTitle">
       <div class="sheet-head">
         <div>
-          <h2 class="sheet-title" id="diyTitle">🧪 0元清水锅 · 神仙小料台配方</h2>
-          <div style="font-size:11.5px;color:var(--ink-3);margin-top:2px;">1格付费 + 3格清水 · 站在小料台前边舀边打勾</div>
+          <h2 class="sheet-title" id="diyTitle">✨ 海底捞吃货全攻略</h2>
+          <div style="font-size:11.5px;color:var(--ink-3);margin-top:2px;">小红书高赞点菜局 · 清水调锅 · 蘸料 · 隐藏吃法</div>
         </div>
         <button class="tool-btn" id="closeDiyBtn" type="button">关闭</button>
       </div>
+      <div class="guide-tabs" id="guideTabs" role="tablist">
+        <button class="g-tab active" data-gtab="combos" type="button">📋 点菜局</button>
+        <button class="g-tab" data-gtab="pots" type="button">🍲 调锅</button>
+        <button class="g-tab" data-gtab="sauces" type="button">🥣 蘸料</button>
+        <button class="g-tab" data-gtab="hacks" type="button">🔥 隐藏吃法</button>
+      </div>
       <div class="sheet-body" id="diyBody"></div>
-      <div class="sheet-foot">
-        <button class="btn-outline" id="diyResetBtn" type="button">重置本格打勾</button>
-        <button class="btn-fill" id="diyCopyBtn" type="button">复制本格配方</button>
+      <div class="sheet-foot" id="diyFoot">
+        <button class="btn-outline" id="diyResetBtn" type="button">重置打勾</button>
+        <button class="btn-fill" id="diyCopyBtn" type="button">复制当前配方</button>
       </div>
     </div>
   </div>
@@ -1483,12 +1649,93 @@
       const STORAGE_KEY = 'hdl_full_menu_v2';
       const MAX_DISCOUNT_YUAN = 1000;
 
+      const ORDER_COMBOS = [
+        {
+          id: 'save2',
+          name: '双人 6.9 折极致省钱局',
+          tag: '2人全半份 · 吃遍招牌',
+          diners: 2,
+          desc: '小红书学生党最火点法：1格番茄+3格清水DIY，全点半份尝遍招牌，还能玩虾滑油面筋+番茄牛肉饭！',
+          picks: {
+            'p_tomato4::0': 1, 'p_water::0': 3,
+            'l_xiashua::0': 1, 'm_jingpin::0': 1, 'l_basa::0': 1, 'l_maodu::0': 1,
+            'b_mianjin::0': 1, 'b_xianglin::0': 1, 'v_wawa::0': 1, 't_kuanfen::0': 1,
+            'k_youtiao::0': 1, 't_mifan::0': 1, 'd_sauce::0': 2
+          }
+        },
+        {
+          id: 'meat2',
+          name: '双人食肉兽硬核局',
+          tag: '2人吃爽 · 肉量拉满',
+          diners: 2,
+          desc: '鲜切吊龙 + 精品肥牛 + 滑牛肉 + 脆毛肚 + 鸭肠 + 虾滑全安排，肉食动物闭眼抄作业！',
+          picks: {
+            'p_tomato4::0': 1, 'p_butter4::0': 1, 'p_water::0': 2,
+            'm_diaolong::0': 1, 'm_jingpin::0': 1, 'l_huaniu::0': 1, 'l_maodu::0': 1,
+            'l_yachang::0': 1, 'l_xiashua::0': 1, 'm_wucan::0': 1, 'o_yaxue::0': 1,
+            'r_gongcai::0': 1, 'b_dongtofu::0': 1, 't_laomian::0': 1, 'd_sauce::0': 2
+          }
+        },
+        {
+          id: 'tomato2',
+          name: '番茄控天花板局',
+          tag: '2人 · 吸汁爆浆组合',
+          diners: 2,
+          desc: '全员为番茄锅而生！巴沙鱼+肥牛+吸汁三杰（油面筋/响铃卷/冻豆腐）+ 番茄牛肉滑蛋饭直接封神！',
+          picks: {
+            'p_tomato4::0': 1, 'p_water::0': 3,
+            'l_basa::0': 1, 'm_jingpin::0': 1, 'l_xiashua::0': 1, 's_xieliu::0': 1,
+            'b_mianjin::0': 1, 'b_xianglin::0': 1, 'b_dongtofu::0': 1, 'b_xianfuzhu::0': 1,
+            'v_wawa::0': 1, 't_mifan::0': 1, 'd_sauce::0': 2
+          }
+        },
+        {
+          id: 'spicy2',
+          name: '川渝重口脆爽局',
+          tag: '2~3人 · 无辣不欢',
+          diners: 2,
+          desc: '牛油麻辣+DIY红汤，脆毛肚/千层肚/鹅肠/黄喉/脑花/鸭血/贡菜全套脆爽拉满，配红糖糍粑解辣！',
+          picks: {
+            'p_butter4::0': 1, 'p_water::0': 3,
+            'l_maodu::0': 1, 'o_qianceng::0': 1, 'o_echang::0': 1, 'l_huanghou::0': 1,
+            'm_mala::0': 1, 'o_yaxue::0': 1, 'o_naohua::0': 1, 'r_gongcai::0': 1,
+            'r_haidai::0': 1, 'k_surou::0': 1, 'k_ciba::0': 1, 't_kuanfen::0': 1, 'd_sauce::0': 2
+          }
+        },
+        {
+          id: 'party4',
+          name: '3~4 人组队全能局',
+          tag: '4人聚餐 · 荤素小吃全齐',
+          diners: 4,
+          desc: '番茄+牛油+猪肚鸡+1格清水，整份牛羊毛肚虾滑管够，带藕片夹虾滑、响铃卷卷肥牛，人均超值！',
+          picks: {
+            'p_tomato4::0': 1, 'p_butter4::0': 1, 'p_pork4::0': 1, 'p_water::0': 1,
+            'm_gaoyang::1': 1, 'l_maodu::1': 1, 'l_huaniu::0': 1, 'l_xiashua::1': 1,
+            'l_basa::0': 1, 'o_qianceng::0': 1, 'b_mianjin::0': 1, 'b_xianglin::0': 1,
+            'r_oupian::0': 1, 'u_pinpan::0': 1, 'r_moyu::0': 1, 'v_wawa::0': 1,
+            'k_surou::0': 1, 'k_ciba::0': 1, 't_laomian::0': 2, 'd_sauce::0': 4
+          }
+        },
+        {
+          id: 'fit2',
+          name: '深夜轻负担 / 减脂局',
+          tag: '2人 · 高蛋白低油低卡',
+          diners: 2,
+          desc: '夜宵怕胖选这套！菌汤+三鲜+2清水，全挑高蛋白瘦肉海鲜+魔芋丝绿叶菜，蘸海鲜汁零负担！',
+          picks: {
+            'p_mush4::0': 1, 'p_sanxian4::0': 1, 'p_water::0': 2,
+            's_qingtianxia::0': 1, 'l_xiashua::0': 1, 'l_basa::0': 1, 'm_chiren::0': 1,
+            'o_yaxue::0': 1, 'r_moyu::0': 1, 'r_haidai::0': 1, 'u_muer::0': 1,
+            'v_wawa::0': 1, 'v_tonghao::0': 1, 'd_sauce::0': 2
+          }
+        }
+      ];
+
       const DIY_RECIPES = {
         sukiyaki: {
           id: 'sukiyaki',
           short: '日式寿喜锅',
           sub: '涮肥牛/响铃卷封神',
-          badge: '清水格 ①',
           bonus: '免费外挂：找服务员要几片免费「洋葱 / 白萝卜片」丢进去煮，和日料店一模一样！',
           ings: [
             ['酱油 / 生抽', '4~5 勺', '约小料碗底铺满 1/3'],
@@ -1501,25 +1748,22 @@
         },
         spicy: {
           id: 'spicy',
-          short: '醇厚香辣红汤',
-          sub: '涮毛肚/鸭血/土豆绝配',
-          badge: '清水格 ②',
-          bonus: '关键一步：所有料拌匀后放进滚沸清水里煮足 3 分钟，让红油和底酱彻底化开再涮菜！',
+          short: '网红麻辣红汤',
+          sub: '按顺序下料 · 涮毛肚鸭肠',
+          bonus: '小红书高赞下料顺序：先舀出 4~6 勺水备用 → ①先下湿酱 → ②再下干料 → ③最后淋 2 勺香油/辣油大火滚煮 3 分钟！',
           ings: [
-            ['香菇酱 / 豆花酱 / 牛肉酱', '2 满勺', '选最浓的底酱打厚重底味'],
-            ['辣椒油（多舀辣椒碎）', '3~4 勺', '嗜辣再加 1 勺小米辣'],
-            ['花椒油 / 麻油', '1 勺', '出灵魂麻香'],
-            ['蒜泥 + 葱花', '1.5勺 + 1勺', '提香去腥'],
-            ['蚝油 + 牛肉粒', '1勺 + 1.5勺', '鲜香厚底'],
-            ['熟芝麻 + 花生碎', '各 1 勺', '越煮越香'],
-            ['盐 + 鸡精', '各半小勺', '先少放，煮开尝味再补']
+            ['① 牛肉酱 / 豆花酱（湿料先下）', '3~4 勺', '厚重底味核心，可再加 1 勺香菇酱'],
+            ['② 海椒干碟 + 花椒面（干料后下）', '2勺 + 1勺', '出灵魂香辣与麻香'],
+            ['② 蒜泥 + 葱花', '1.5勺 + 1勺', '提香去腥'],
+            ['② 熟芝麻 + 花生碎 + 牛肉粒', '各 1 勺', '越煮越香'],
+            ['② 盐 + 鸡精 + 蚝油', '半勺+半勺+1勺', '先少放，煮开尝味再补'],
+            ['③ 辣椒油 / 香油（最后淋）', '2~3 勺', '热汤激香，红油飘满锅面']
           ]
         },
         thai: {
           id: 'thai',
-          short: '泰式酸辣锅',
+          short: '泰式青柠酸辣锅',
           sub: '解腻涮虾滑/巴沙鱼一绝',
-          badge: '清水格 ③',
           bonus: '免费外挂：找服务员要「2~3 片新鲜柠檬」挤汁丢进锅里，瞬间变身冬阴功风味！',
           ings: [
             ['陈醋 / 香醋', '3~4 勺', '煮开会挥发一半酸度，别手软'],
@@ -1534,7 +1778,6 @@
           id: 'mushroom',
           short: '菌菇海鲜鲜汤',
           sub: '不辣清鲜 · 煮面涮菜绝佳',
-          badge: '备选替换',
           bonus: '免费外挂：找服务员要几颗免费「红枣 + 枸杞」丢进锅里，越煮越鲜甜！',
           ings: [
             ['菌菇酱 / 香菇酱', '2 满勺', '菌香浓郁核心'],
@@ -1543,8 +1786,132 @@
             ['葱花 + 芹菜末', '各 1 勺', '清香提味'],
             ['盐 + 鸡精', '各半小勺', '煮开 5 分钟即可开喝']
           ]
+        },
+        shacha: {
+          id: 'shacha',
+          short: '潮汕沙茶牛肉锅',
+          sub: '涮鲜切吊龙/肥牛绝配',
+          bonus: '贴士：部分门店小料台有沙茶酱，若当天无沙茶酱可用「1勺花生酱 + 2勺海鲜酱 + 半勺蒜泥」平替！',
+          ings: [
+            ['沙茶酱', '3 满勺', '潮汕风味核心'],
+            ['海鲜酱油', '2 勺', '提咸提鲜'],
+            ['牛肉粒', '2 满勺', '肉香加倍'],
+            ['芹菜末 + 蒜泥', '各 1.5 勺', '潮汕汤底标志性清香'],
+            ['花生碎 + 盐', '1勺 + 半小勺', '浓郁不腻']
+          ]
+        },
+        soymilk: {
+          id: 'soymilk',
+          short: '网红浓香豆乳锅',
+          sub: '清淡奶香 · 减脂/素菜党爆火',
+          bonus: '做法：把自助饮料的豆浆（或单点豆奶/燕麦奶）倒大半杯进 5 分满清水格，小火微滚防扑锅！',
+          ings: [
+            ['豆浆 / 豆奶 / 燕麦奶', '1~2 满杯', '倒入半格清水中形成奶白浓汤'],
+            ['盐', '半小勺', '吊出豆香鲜甜'],
+            ['花生碎 + 熟芝麻', '各 1 勺', '坚果奶香暴增'],
+            ['葱花 / 芹菜末', '1 勺', '出锅前撒入增香']
+          ]
         }
       };
+
+      const SAUCE_RECIPES = [
+        {
+          id: 's_noodle',
+          short: '麻酱拌宽粉神仙碗',
+          sub: '小红书TOP1 · 宽粉/捞面/油条封神',
+          tip: '淋 1 勺锅里滚烫原汤，搅成黏稠酸奶状，把煮软的宽粉丢进去挂满酱汁！',
+          ings: [
+            ['花生芝麻酱', '2 大勺', '醇厚打底'],
+            ['小米辣', '1.5~2 勺', '提鲜上色，不能吃辣减半'],
+            ['蒜泥 + 干碟辣椒面', '各半勺', '蒜香 + 呛辣层次'],
+            ['花生碎', '半勺', '咀嚼颗粒感'],
+            ['葱花 + 香菜', '各 1 勺', '提香解腻'],
+            ['海鲜酱油 + 滚烫原汤', '1勺 + 1勺', '彻底化开麻酱']
+          ]
+        },
+        {
+          id: 's_all',
+          short: '万能肉类神仙汁',
+          sub: '蘸肥牛/吊龙/丸滑闭眼好吃',
+          tip: '最后一定舀 1 小勺锅里的热汤冲进碗里激香！',
+          ings: [
+            ['蒜泥 + 小米辣', '1勺 + 1勺', '辛香灵魂'],
+            ['海鲜酱油 + 蚝油 + 陈醋', '1勺+半勺+半勺', '黄金鲜酸比例'],
+            ['牛肉粒 + 花生碎', '各 1 勺', '料足口感炸裂'],
+            ['干辣椒面 + 香油', '半勺 + 半勺', '提香不燥'],
+            ['葱花 + 香菜', '各 1 勺', '清爽收尾']
+          ]
+        },
+        {
+          id: 's_sesame',
+          short: '老北京醇厚麻酱碟',
+          sub: '清汤/番茄/寿喜锅绝配',
+          tip: '化解肉类腥膻一绝，太稠就加一勺温水或清汤泄开。',
+          ings: [
+            ['芝麻酱', '2 大勺', '主角'],
+            ['腐乳汁 + 韭菜花', '各半勺', '老北京灵魂咸鲜'],
+            ['生抽 + 香油', '1勺 + 几滴', '顺滑提香'],
+            ['蒜泥 + 葱花 + 香菜', '各半勺', '点缀增香'],
+            ['白糖', '一小撮', '柔和去苦']
+          ]
+        },
+        {
+          id: 's_oil',
+          short: '正宗川渝香油蒜泥碟',
+          sub: '牛油麻辣锅降温护胃神器',
+          tip: '红锅捞出毛肚鸭肠直接往香油里一滚，降温锁香绝不拉肚子！',
+          ings: [
+            ['芝麻香油', '大半碗打底', '一定要没过蒜泥才正宗'],
+            ['蒜泥', '2 大勺', '大蒜多放才香'],
+            ['蚝油', '半勺', '提鲜不抢香油味'],
+            ['小米辣 + 葱花 + 香菜', '各 1 勺', '鲜爽解腻'],
+            ['陈醋', '几滴（可选）', '进一步解油腻']
+          ]
+        },
+        {
+          id: 's_dry',
+          short: '呛辣干碟（附两步蘸法）',
+          sub: '毛肚/黄喉/酥肉/脑花必配',
+          tip: '进阶两步法：先在香油碟里沾一下降温挂汁，再进干碟滚满辣椒面，外辣内嫩！',
+          ings: [
+            ['海椒干碟辣椒面', '2 大勺', '主角'],
+            ['花生碎', '1 满勺', '香脆暴击'],
+            ['白芝麻 + 花椒面', '各半勺', '麻香提神'],
+            ['盐 + 味精', '极少许', '按口味微调']
+          ]
+        },
+        {
+          id: 's_seafood',
+          short: '泰式清爽海鲜汁（减脂友好）',
+          sub: '虾滑/巴沙鱼/绿叶菜专属 · 低卡',
+          tip: '热量不到麻酱碟的 1/4，找服务员挤几滴新鲜柠檬汁直接起飞！',
+          ings: [
+            ['海鲜酱油 / 生抽', '2 勺', '鲜甜打底'],
+            ['小米辣 + 蒜末', '1勺 + 半勺', '泰式爽辣'],
+            ['陈醋 / 鲜柠檬汁', '半勺', '酸甜开胃'],
+            ['葱花 + 香菜 + 芹菜末', '各 1 勺', '清爽拉满'],
+            ['白砂糖', '半小勺', '提鲜中和酸度']
+          ]
+        }
+      ];
+
+      const HIDDEN_HACKS = [
+        { title: '🍅 番茄牛肉滑蛋盖饭', tag: '人气 TOP 1', body: '点 1 碗米饭（可要 1 颗生鸡蛋打散下番茄锅搅成嫩滑蛋花捞出），碗里铺满小料台【牛肉粒 2大勺 + 芹菜碎 + 葱花 + 花生碎】，淋 2~3 勺滚烫浓番茄汤拌匀，香到舔碗！' },
+        { title: '💥 爆浆虾滑油面筋球', tag: '全网封神', body: '油面筋用筷子戳个洞，把半份虾滑塞满（进阶版先灌一点点生鸡蛋液再塞虾滑封口），丢番茄锅或辣锅煮 5 分钟，咬开满嘴爆汤 + Q弹虾滑！' },
+        { title: '🌯 肥牛虾滑响铃卷', tag: '双重暴击', body: '响铃卷稍微烫软摊开，铺一片肥牛再挤一条虾滑卷起来，下番茄锅或红锅煮熟，豆香 + 肉香 + 虾滑脆嫩一口三重口感！' },
+        { title: '🥩 肥牛卷贡菜 / 肥牛卷金针菇', tag: '口感天花板', body: '拿肥牛片把脆贡菜段或金针菇紧紧卷住下锅涮熟，肥牛油脂香裹住咯吱脆的贡菜，再蘸一口麻酱碟，直接封神！' },
+        { title: '🥣 进店必喝：0元番茄牛肉清汤', tag: '隐藏白嫖', body: '刚开锅菜还没来前，直接拿小碗盛半碗【料台牛肉粒 + 芹菜末 + 葱花】，舀两勺滚烫番茄锅原汤一冲，秒变高级浓香牛肉汤！' },
+        { title: '🥖 红锅白糖脆油条', tag: '甜辣神仙', body: '茴香小油条放进麻辣红汤里快速涮 3 秒立刻捞出，趁热表面蘸满小料台白砂糖，外脆吸辣汁、回口甜香，绝了！' },
+        { title: '🍜 莲藕夹虾滑 / 海鲜泡饭', tag: '进阶手工', body: '两片薄藕片中间夹一团虾滑下锅煮透，脆嫩爆汁；或者三鲜/菌汤锅涮完鲜虾和虾滑后，倒米饭煮成鲜掉眉毛的海鲜粥！' },
+        { title: '🍮 奶香花生糖年糕', tag: '餐后甜品', body: '清水格把年糕煮软捞出，碗里放【白糖 + 花生碎 + 白芝麻 + 黄豆粉】再淋一点牛奶或炼乳拌匀，糯叽叽星人尖叫！' },
+        { title: '🍉 暴打水果冰冰茶', tag: '解腻神器', body: '杯子里放几块小料台西瓜/哈密瓜/菠萝捣出汁，找服务员要满满一杯冰块，倒进酸梅汤或自带乌龙茶/红茶，3 秒喝出 25 块果茶！' }
+      ];
+
+      const FREEBIES = [
+        '番茄锅免费加浓', '新鲜柠檬片（调酸辣锅/海鲜汁）', '白萝卜/洋葱片（煮寿喜锅）',
+        '红枣 & 枸杞（煮菌汤）', '满满一杯冰块', '黑胡椒粉 / 椒盐',
+        '免费宝宝面 / 小米粥', '免费冰淇淋 / 锅巴小零食', '一次性围裙 / 手机袋 / 发绳 / 眼镜布'
+      ];
 
       const RESCUE_TIPS = {
         bland: '👉 偏淡救急：先补「半小勺盐 + 1 勺生抽」，如果水太满顺手舀出 2 勺清汤，再滚 1 分钟立刻变浓！',
@@ -1562,9 +1929,10 @@
         diners: 2,
         picks: {},          // `${id}::${pIdx}` -> qty
         overrides: {},      // `${id}::${pIdx}` -> custom original price
+        guideTab: 'combos', // 'combos' | 'pots' | 'sauces' | 'hacks'
         diyActive: 'sukiyaki',
-        diySlot3: 'thai',   // 'thai' | 'mushroom'
-        diyChecked: {},     // `${recipeId}::${idx}` -> true
+        sauceActive: 's_noodle',
+        diyChecked: {},     // `${id}::${idx}` -> true
         diyRescue: null,
         theme: null
       };
@@ -1818,7 +2186,7 @@
                   </div>
                 </div>
                 <div class="portions">${portionsHtml}</div>
-                ${item.id === 'p_water' ? `<button class="diy-egg" data-open-diy="1" type="button"><span>✨ 0元清水变神锅：打开小料台精准勺数打勾配方</span><span>去调锅 ›</span></button>` : ''}
+                ${item.id === 'p_water' ? `<button class="diy-egg" data-open-diy="pots" type="button"><span>✨ 0元清水变神锅：6款小料台精准勺数打勾配方</span><span>去调锅 ›</span></button>` : ''}
               </article>
             `;
           }
@@ -2005,8 +2373,9 @@
 
       // Dish Pane Delegation (+ / - / Edit Price / Sauce Disc Toggle / DIY Easter Egg)
       dishPane.addEventListener('click', e => {
-        if (e.target.closest('[data-open-diy]')) {
-          openDiyModal();
+        const diyTrig = e.target.closest('[data-open-diy]');
+        if (diyTrig) {
+          openDiyModal(diyTrig.dataset.openDiy === 'pots' ? 'pots' : 'combos');
           return;
         }
         if (e.target.closest('#sauceDiscToggle')) {
@@ -2048,105 +2417,238 @@
         }
       });
 
-      // DIY Pot Interactive Drawer
+      // Super Guide & DIY Interactive Drawer (4 Tabs)
+      function calcComboEstimate(combo) {
+        let discOrig = 0, nonDiscOrig = 0, cnt = 0;
+        const names = [];
+        for (const [key, qty] of Object.entries(combo.picks)) {
+          const [id, pIdxStr] = key.split('::');
+          const pIdx = Number(pIdxStr);
+          const item = MENU.find(m => m.id === id);
+          if (!item || !item.p[pIdx]) continue;
+          cnt += qty;
+          const unit = getOrigPrice(item, pIdx);
+          const orig = r2(unit * qty);
+          if (isItemDiscountable(item)) discOrig = r2(discOrig + orig);
+          else nonDiscOrig = r2(nonDiscOrig + orig);
+          const lbl = item.p[pIdx][0];
+          const shortName = item.name.replace(/^四宫格 · |^全锅 · /, '');
+          names.push(qty > 1 ? `${shortName}(${lbl}×${qty})` : (lbl === '半份' ? `${shortName}(半)` : shortName));
+        }
+        const totalOrig = r2(discOrig + nonDiscOrig);
+        const saved = state.rate < 1 ? Math.min(r2(discOrig * (1 - state.rate)), MAX_DISCOUNT_YUAN) : 0;
+        const pay = r2(totalOrig - saved);
+        const per = r2(pay / combo.diners);
+        return { pay, totalOrig, saved, per, cnt, names };
+      }
+
       function renderDiyModal() {
+        const tab = state.guideTab || 'combos';
+        document.querySelectorAll('#guideTabs .g-tab').forEach(b => {
+          b.classList.toggle('active', b.dataset.gtab === tab);
+        });
+
         const body = document.getElementById('diyBody');
-        const activeId = state.diyActive || 'sukiyaki';
-        const rec = DIY_RECIPES[activeId] || DIY_RECIPES.sukiyaki;
-        const slot3 = DIY_RECIPES[state.diySlot3 === 'mushroom' ? 'mushroom' : 'thai'];
+        const foot = document.getElementById('diyFoot');
+        const resetBtn = document.getElementById('diyResetBtn');
+        const copyBtn = document.getElementById('diyCopyBtn');
 
-        const countDone = (rid) => {
-          const list = DIY_RECIPES[rid].ings;
-          let d = 0;
-          list.forEach((_, i) => { if (state.diyChecked[`${rid}::${i}`]) d++; });
-          return { done: d, total: list.length };
-        };
-
-        const curProg = countDone(rec.id);
-        const pct = Math.round((curProg.done / curProg.total) * 100);
-        const s1 = countDone('sukiyaki');
-        const s2 = countDone('spicy');
-        const s3 = countDone(slot3.id);
-
-        const ingsHtml = rec.ings.map((row, i) => {
-          const k = `${rec.id}::${i}`;
-          const done = !!state.diyChecked[k];
-          return `
-            <button class="ing-item ${done ? 'done' : ''}" data-diy-check="${k}" type="button">
-              <div class="ing-left">
-                <span class="ing-check">${done ? '✓' : ''}</span>
-                <div>
-                  <div class="ing-name">${row[0]}</div>
-                  <div class="ing-tip">${row[2]}</div>
-                </div>
-              </div>
-              <span class="ing-dose num">${row[1]}</span>
-            </button>
-          `;
-        }).join('');
-
-        body.innerHTML = `
-          <div style="font-size:12px;color:var(--ink-2);background:var(--surface-soft);padding:7px 10px;border-radius:10px;margin-bottom:10px;">
-            💡 <strong>防翻车秘诀</strong>：海底捞不能点 4 个纯清水锅，点 <strong>1格付费 + 3格清水</strong> 最香！调料前先舀掉一点水留 <strong>6~7 分满</strong>，1 勺 = 小料台标准金属小勺。
-          </div>
-
-          <div class="pot-quad" aria-label="四宫格布局">
-            <div class="pot-cell paid">
-              <div class="pot-cell-tag"><span>付费必点格</span><span>约 ¥19.3</span></div>
-              <div class="pot-cell-name">🍅 招牌番茄锅</div>
-              <div class="pot-cell-sub">浓汤调不出，配牛肉粒泡饭绝</div>
+        if (tab === 'combos') {
+          foot.style.display = 'none';
+          const rLabel = rateText(state.rate);
+          body.innerHTML = `
+            <div style="font-size:12px;color:var(--ink-2);background:var(--surface-soft);padding:7px 10px;border-radius:10px;margin-bottom:10px;">
+              💡 按你顶部选的 <strong>${rLabel}</strong> 实时算好预估总价！点任意一套<strong>「一键照单挑进菜单」</strong>即可自动勾好，再去菜单自由增减。
             </div>
-            <button class="pot-cell ${activeId === 'sukiyaki' ? 'active' : ''}" data-diy-tab="sukiyaki" type="button">
-              <div class="pot-cell-tag"><span>清水格 ①</span><span class="num">${s1.done}/${s1.total}</span></div>
-              <div class="pot-cell-name">🍲 日式寿喜锅</div>
-              <div class="pot-cell-sub">甜咸浓郁 · 涮肥牛绝配</div>
-            </button>
-            <button class="pot-cell ${activeId === 'spicy' ? 'active' : ''}" data-diy-tab="spicy" type="button">
-              <div class="pot-cell-tag"><span>清水格 ②</span><span class="num">${s2.done}/${s2.total}</span></div>
-              <div class="pot-cell-name">🌶️ 醇厚香辣红汤</div>
-              <div class="pot-cell-sub">涮毛肚/鸭肠/鸭血</div>
-            </button>
-            <button class="pot-cell ${activeId === slot3.id ? 'active' : ''}" data-diy-tab="${slot3.id}" type="button">
-              <div class="pot-cell-tag"><span>清水格 ③</span><span class="num">${s3.done}/${s3.total}</span></div>
-              <div class="pot-cell-name">${slot3.id === 'thai' ? '🍋 泰式酸辣锅' : '🍄 菌菇海鲜鲜汤'}</div>
-              <div class="pot-cell-sub">${slot3.sub}</div>
-            </button>
-          </div>
+            ${ORDER_COMBOS.map(c => {
+              const est = calcComboEstimate(c);
+              return `
+                <article class="combo-card">
+                  <div class="combo-head">
+                    <div>
+                      <div class="combo-title">${c.name}</div>
+                      <div style="font-size:11.5px;color:var(--ink-3);margin-top:2px;">${c.tag}</div>
+                    </div>
+                    <div class="combo-price-tag num">
+                      <div style="font-size:17px;font-weight:850;color:var(--brand);">${fmtMenu(est.pay)}</div>
+                      <div style="font-size:11px;color:var(--save);font-weight:700;">${c.diners}人人均 ${fmtMenu(est.per)}</div>
+                    </div>
+                  </div>
+                  <div style="font-size:12px;color:var(--ink-2);">${c.desc}</div>
+                  <div class="combo-items-text"><strong>菜品</strong>：${est.names.join('、')}</div>
+                  <button class="combo-apply-btn" data-apply-combo="${c.id}" type="button">⚡ 一键照单挑进菜单（共 ${est.cnt} 份）</button>
+                </article>
+              `;
+            }).join('')}
+          `;
+          return;
+        }
 
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px;">
-            <div style="font-size:14.5px;font-weight:800;">当前配料：${rec.short} <span class="num" style="font-size:12px;color:var(--save);font-weight:700;">(${curProg.done}/${curProg.total})</span></div>
-            ${activeId === 'thai' || activeId === 'mushroom' ? `<button class="mini-toggle" data-swap-slot3="1" type="button">换${activeId === 'thai' ? '不辣菌菇汤' : '泰式酸辣锅'} ⇄</button>` : ''}
-          </div>
-          <div class="diy-prog-bar"><div class="diy-prog-fill" style="width:${pct}%"></div></div>
+        if (tab === 'pots') {
+          foot.style.display = 'flex';
+          resetBtn.textContent = '重置本锅打勾';
+          copyBtn.textContent = '复制本锅配方';
+          const activeId = DIY_RECIPES[state.diyActive] ? state.diyActive : 'sukiyaki';
+          const rec = DIY_RECIPES[activeId];
+          const allPots = Object.values(DIY_RECIPES);
+          const countDone = (rid) => {
+            const list = DIY_RECIPES[rid].ings;
+            let d = 0;
+            list.forEach((_, i) => { if (state.diyChecked[`pot_${rid}::${i}`]) d++; });
+            return { done: d, total: list.length };
+          };
+          const curProg = countDone(rec.id);
+          const pct = Math.round((curProg.done / curProg.total) * 100);
 
-          <div class="ing-list">${ingsHtml}</div>
+          const ingsHtml = rec.ings.map((row, i) => {
+            const k = `pot_${rec.id}::${i}`;
+            const done = !!state.diyChecked[k];
+            return `
+              <button class="ing-item ${done ? 'done' : ''}" data-diy-check="${k}" type="button">
+                <div class="ing-left">
+                  <span class="ing-check">${done ? '✓' : ''}</span>
+                  <div>
+                    <div class="ing-name">${row[0]}</div>
+                    <div class="ing-tip">${row[2]}</div>
+                  </div>
+                </div>
+                <span class="ing-dose num">${row[1]}</span>
+              </button>
+            `;
+          }).join('');
 
-          ${curProg.done === curProg.total ? `<div class="diy-done-banner">🎉 本格全部配齐！倒进 6~7 分满的清水格，大火滚沸 3 分钟开涮，香迷糊了！</div>` : ''}
+          body.innerHTML = `
+            <div style="font-size:12px;color:var(--ink-2);background:var(--surface-soft);padding:7px 10px;border-radius:10px;margin-bottom:9px;">
+              💡 海底捞不能点 4 个纯清水锅，选 <strong>1格付费番茄锅 + 3格清水锅</strong> 最香！下料前先舀出 4~6 勺清水留 <strong>6~7 分满</strong>，1 勺 = 小料台标准小勺。
+            </div>
+            <div class="pill-tabs">
+              ${allPots.map(p => {
+                const pr = countDone(p.id);
+                return `<button class="p-tab ${p.id === activeId ? 'active' : ''}" data-diy-tab="${p.id}" type="button">${p.short}${pr.done > 0 ? ` ${pr.done}/${pr.total}` : ''}</button>`;
+              }).join('')}
+            </div>
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
+              <div style="font-size:14.5px;font-weight:800;">${rec.short} <span style="font-size:12px;color:var(--ink-3);font-weight:600;">· ${rec.sub}</span></div>
+              <span class="num" style="font-size:12px;color:var(--save);font-weight:750;">${curProg.done}/${curProg.total}</span>
+            </div>
+            <div class="diy-prog-bar"><div class="diy-prog-fill" style="width:${pct}%"></div></div>
+            <div class="ing-list">${ingsHtml}</div>
+            ${curProg.done === curProg.total ? `<div class="diy-done-banner">🎉 本格全部配齐！倒进 6~7 分满清水格，大火滚沸 3 分钟开涮，香迷糊了！</div>` : ''}
+            <div class="diy-bonus">✨ ${rec.bonus}</div>
+            <div class="diy-rescue">
+              <span style="font-size:12px;color:var(--ink-3);font-weight:650;">煮开尝一口：</span>
+              <button class="rescue-chip ${state.diyRescue === 'bland' ? 'on' : ''}" data-rescue="bland" type="button">觉得偏淡</button>
+              <button class="rescue-chip ${state.diyRescue === 'salty' ? 'on' : ''}" data-rescue="salty" type="button">觉得偏咸</button>
+              <button class="rescue-chip ${state.diyRescue === 'sharp' ? 'on' : ''}" data-rescue="sharp" type="button">太酸/太辣</button>
+            </div>
+            ${state.diyRescue ? `<div class="rescue-answer">${RESCUE_TIPS[state.diyRescue]}</div>` : ''}
+          `;
+          return;
+        }
 
-          <div class="diy-bonus">✨ ${rec.bonus}</div>
+        if (tab === 'sauces') {
+          foot.style.display = 'flex';
+          resetBtn.textContent = '重置本碗打勾';
+          copyBtn.textContent = '复制本碗蘸料';
+          const rec = SAUCE_RECIPES.find(s => s.id === state.sauceActive) || SAUCE_RECIPES[0];
+          const countDone = (sid) => {
+            const list = (SAUCE_RECIPES.find(s => s.id === sid) || SAUCE_RECIPES[0]).ings;
+            let d = 0;
+            list.forEach((_, i) => { if (state.diyChecked[`sc_${sid}::${i}`]) d++; });
+            return { done: d, total: list.length };
+          };
+          const curProg = countDone(rec.id);
+          const pct = Math.round((curProg.done / curProg.total) * 100);
 
-          <div class="diy-rescue">
-            <span style="font-size:12px;color:var(--ink-3);font-weight:650;">煮开尝一口：</span>
-            <button class="rescue-chip ${state.diyRescue === 'bland' ? 'on' : ''}" data-rescue="bland" type="button">觉得偏淡</button>
-            <button class="rescue-chip ${state.diyRescue === 'salty' ? 'on' : ''}" data-rescue="salty" type="button">觉得偏咸</button>
-            <button class="rescue-chip ${state.diyRescue === 'sharp' ? 'on' : ''}" data-rescue="sharp" type="button">太酸/太辣</button>
-          </div>
-          ${state.diyRescue ? `<div class="rescue-answer">${RESCUE_TIPS[state.diyRescue]}</div>` : ''}
+          const ingsHtml = rec.ings.map((row, i) => {
+            const k = `sc_${rec.id}::${i}`;
+            const done = !!state.diyChecked[k];
+            return `
+              <button class="ing-item ${done ? 'done' : ''}" data-diy-check="${k}" type="button">
+                <div class="ing-left">
+                  <span class="ing-check">${done ? '✓' : ''}</span>
+                  <div>
+                    <div class="ing-name">${row[0]}</div>
+                    <div class="ing-tip">${row[2]}</div>
+                  </div>
+                </div>
+                <span class="ing-dose num">${row[1]}</span>
+              </button>
+            `;
+          }).join('');
+
+          body.innerHTML = `
+            <div class="pill-tabs">
+              ${SAUCE_RECIPES.map(s => {
+                const pr = countDone(s.id);
+                return `<button class="p-tab ${s.id === rec.id ? 'active' : ''}" data-sauce-tab="${s.id}" type="button">${s.short}${pr.done > 0 ? ` ${pr.done}/${pr.total}` : ''}</button>`;
+              }).join('')}
+            </div>
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
+              <div style="font-size:14.5px;font-weight:800;">${rec.short}</div>
+              <span class="num" style="font-size:12px;color:var(--save);font-weight:750;">${curProg.done}/${curProg.total}</span>
+            </div>
+            <div style="font-size:12px;color:var(--ink-3);margin-top:2px;">${rec.sub}</div>
+            <div class="diy-prog-bar"><div class="diy-prog-fill" style="width:${pct}%"></div></div>
+            <div class="ing-list">${ingsHtml}</div>
+            ${curProg.done === curProg.total ? `<div class="diy-done-banner">🎉 神仙蘸料配齐！拌匀立刻开炫！</div>` : ''}
+            <div class="diy-bonus">💡 <strong>灵魂吃法</strong>：${rec.tip}</div>
+          `;
+          return;
+        }
+
+        // Tab 4: Hidden Hacks & Freebies
+        foot.style.display = 'none';
+        body.innerHTML = `
+          ${HIDDEN_HACKS.map(h => `
+            <article class="hack-card">
+              <div class="hack-title"><span>${h.title}</span><span class="hack-tag">${h.tag}</span></div>
+              <div class="hack-body">${h.body}</div>
+            </article>
+          `).join('')}
+          <article class="hack-card" style="border-color:rgba(24,122,72,0.28);background:var(--surface);">
+            <div class="hack-title"><span>🎁 可向服务员免费要的隐藏福利</span></div>
+            <div class="freebie-grid">
+              ${FREEBIES.map(f => `<span class="freebie-chip">✓ ${f}</span>`).join('')}
+            </div>
+          </article>
         `;
       }
 
-      function openDiyModal() {
+      function openDiyModal(tabName) {
+        if (tabName) state.guideTab = tabName;
         renderDiyModal();
         toggleModal('diyModal', true);
       }
 
-      document.getElementById('diyTopBtn').addEventListener('click', openDiyModal);
+      document.getElementById('diyTopBtn').addEventListener('click', () => openDiyModal());
       document.getElementById('closeDiyBtn').addEventListener('click', () => toggleModal('diyModal', false));
       document.getElementById('diyModal').addEventListener('click', e => {
         if (e.target.id === 'diyModal') toggleModal('diyModal', false);
       });
 
+      document.getElementById('guideTabs').addEventListener('click', e => {
+        const b = e.target.closest('[data-gtab]');
+        if (!b) return;
+        state.guideTab = b.dataset.gtab;
+        saveState();
+        renderDiyModal();
+        document.getElementById('diyBody').scrollTop = 0;
+      });
+
       document.getElementById('diyBody').addEventListener('click', e => {
+        const applyBtn = e.target.closest('[data-apply-combo]');
+        if (applyBtn) {
+          const combo = ORDER_COMBOS.find(c => c.id === applyBtn.dataset.applyCombo);
+          if (!combo) return;
+          state.picks = { ...combo.picks };
+          state.diners = combo.diners;
+          toggleModal('diyModal', false);
+          renderAll(false);
+          const t = computePicks();
+          showToast(`已套用「${combo.name}」· 实付 ${fmtMenu(t.pay)}（人均 ${fmtMenu(t.per)}）`);
+          return;
+        }
         const tab = e.target.closest('[data-diy-tab]');
         if (tab) {
           state.diyActive = tab.dataset.diyTab;
@@ -2155,10 +2657,9 @@
           renderDiyModal();
           return;
         }
-        if (e.target.closest('[data-swap-slot3]')) {
-          state.diySlot3 = state.diySlot3 === 'mushroom' ? 'thai' : 'mushroom';
-          state.diyActive = state.diySlot3;
-          state.diyRescue = null;
+        const sTab = e.target.closest('[data-sauce-tab]');
+        if (sTab) {
+          state.sauceActive = sTab.dataset.sauceTab;
           saveState();
           renderDiyModal();
           return;
@@ -2181,28 +2682,43 @@
       });
 
       document.getElementById('diyResetBtn').addEventListener('click', () => {
-        const rid = state.diyActive || 'sukiyaki';
-        Object.keys(state.diyChecked).forEach(k => { if (k.startsWith(rid + '::')) delete state.diyChecked[k]; });
+        const tab = state.guideTab;
+        const prefix = tab === 'sauces' ? `sc_${state.sauceActive || 's_noodle'}::` : `pot_${state.diyActive || 'sukiyaki'}::`;
+        Object.keys(state.diyChecked).forEach(k => { if (k.startsWith(prefix)) delete state.diyChecked[k]; });
         saveState();
         renderDiyModal();
-        showToast('已重置本格打勾进度');
+        showToast('已重置打勾进度');
       });
 
       document.getElementById('diyCopyBtn').addEventListener('click', async () => {
-        const rec = DIY_RECIPES[state.diyActive || 'sukiyaki'];
-        const lines = [
-          `🧪 海底捞清水锅自制 · ${rec.short}`,
-          '（水量留 6~7 分满，1 勺 = 小料台标准小勺）',
-          ...rec.ings.map(r => `· ${r[0]}：${r[1]}（${r[2]}）`),
-          rec.bonus
-        ];
+        const tab = state.guideTab;
+        let lines = [];
+        let label = '';
+        if (tab === 'sauces') {
+          const rec = SAUCE_RECIPES.find(s => s.id === state.sauceActive) || SAUCE_RECIPES[0];
+          label = rec.short;
+          lines = [
+            `🥣 海底捞神仙蘸料 · ${rec.short}`,
+            ...rec.ings.map(r => `· ${r[0]}：${r[1]}（${r[2]}）`),
+            `💡 ${rec.tip}`
+          ];
+        } else {
+          const rec = DIY_RECIPES[state.diyActive] || DIY_RECIPES.sukiyaki;
+          label = rec.short;
+          lines = [
+            `🍲 海底捞清水锅自制 · ${rec.short}`,
+            '（水量留 6~7 分满，1 勺 = 小料台标准小勺）',
+            ...rec.ings.map(r => `· ${r[0]}：${r[1]}（${r[2]}）`),
+            rec.bonus
+          ];
+        }
         const txt = lines.join('\n');
         try { await navigator.clipboard.writeText(txt); } catch {
           const ta = document.createElement('textarea');
           ta.value = txt; document.body.appendChild(ta); ta.select();
           document.execCommand('copy'); document.body.removeChild(ta);
         }
-        showToast(`已复制「${rec.short}」配方`);
+        showToast(`已复制「${label}」`);
       });
 
       // Theme & Rules
@@ -2327,7 +2843,10 @@
       updateClock();
       setInterval(updateClock, 30000);
       renderAll(false);
-      if (location.hash === '#diy') openDiyModal();
+      if (location.hash === '#diy') openDiyModal('pots');
+      else if (location.hash === '#guide') openDiyModal('combos');
+      else if (location.hash === '#sauces') openDiyModal('sauces');
+      else if (location.hash === '#hacks') openDiyModal('hacks');
     })();
   </script>
 </body>
