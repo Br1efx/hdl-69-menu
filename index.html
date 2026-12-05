@@ -942,6 +942,242 @@
       color: var(--save);
     }
 
+    /* DIY Pot Easter Egg Entry & Drawer */
+    .diy-egg {
+      margin-top: 2px;
+      width: 100%;
+      border: 1px dashed rgba(214, 51, 36, 0.32);
+      background: var(--surface-warm);
+      color: var(--brand);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      text-align: left;
+      transition: transform 100ms var(--ease);
+    }
+
+    .diy-egg:active { transform: scale(0.98); }
+
+    .pot-quad {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      background: var(--rail);
+      padding: 8px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border-strong);
+      margin-bottom: 12px;
+    }
+
+    .pot-cell {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      border-radius: 11px;
+      padding: 9px 10px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: transform 100ms var(--ease), border-color 120ms, background 120ms;
+    }
+
+    .pot-cell:active { transform: scale(0.97); }
+
+    .pot-cell.paid {
+      background: var(--surface-warm);
+      border-color: rgba(214, 51, 36, 0.22);
+      cursor: default;
+    }
+
+    .pot-cell.active {
+      border-color: var(--brand);
+      background: var(--surface-warm);
+      box-shadow: 0 3px 10px rgba(214, 51, 36, 0.12);
+    }
+
+    .pot-cell-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink-3);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .pot-cell.active .pot-cell-tag { color: var(--brand); }
+
+    .pot-cell-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .pot-cell-sub {
+      font-size: 11px;
+      color: var(--ink-2);
+    }
+
+    .diy-prog-bar {
+      height: 6px;
+      border-radius: 99px;
+      background: var(--surface-soft);
+      overflow: hidden;
+      margin: 6px 0 10px;
+    }
+
+    .diy-prog-fill {
+      height: 100%;
+      background: var(--save);
+      border-radius: 99px;
+      transition: width 220ms var(--ease);
+    }
+
+    .ing-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ing-item {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 11px;
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      transition: background 120ms, border-color 120ms, transform 90ms var(--ease);
+    }
+
+    .ing-item:active { transform: scale(0.985); }
+
+    .ing-item.done {
+      background: var(--save-soft);
+      border-color: rgba(24, 122, 72, 0.28);
+    }
+
+    .ing-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .ing-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .ing-item.done .ing-check {
+      background: var(--save);
+      border-color: var(--save);
+    }
+
+    .ing-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .ing-item.done .ing-name {
+      text-decoration: line-through;
+      opacity: 0.7;
+    }
+
+    .ing-tip {
+      font-size: 11.5px;
+      color: var(--ink-3);
+    }
+
+    .ing-dose {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--brand);
+      background: var(--brand-soft);
+      padding: 3px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ing-item.done .ing-dose {
+      background: var(--surface);
+      color: var(--save);
+    }
+
+    .diy-bonus {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: var(--surface-soft);
+      font-size: 12.5px;
+      color: var(--ink-2);
+      line-height: 1.5;
+    }
+
+    .diy-rescue {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .rescue-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 650;
+      padding: 5px 9px;
+      border-radius: 99px;
+    }
+
+    .rescue-chip.on {
+      border-color: var(--brand);
+      color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .rescue-answer {
+      margin-top: 6px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--surface-warm);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .diy-done-banner {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: var(--save-soft);
+      border: 1px solid rgba(24, 122, 72, 0.28);
+      color: var(--save);
+      font-size: 13px;
+      font-weight: 750;
+    }
+
     @media (hover: hover) and (pointer: fine) {
       .tool-btn:hover, .p-btn:not(.has):hover { background: var(--surface-soft); }
       .cat-item:not(.active):hover { background: rgba(31, 25, 21, 0.04); }
@@ -963,6 +1199,7 @@
           </div>
         </div>
         <div class="head-tools">
+          <button class="tool-btn" id="diyTopBtn" type="button" style="border-color:rgba(214,51,36,0.32);color:var(--brand);background:var(--surface-warm);">🧪 调锅</button>
           <button class="tool-btn" id="ruleBtn" type="button">规则</button>
           <button class="tool-btn" id="themeBtn" type="button" aria-label="切换夜间模式">🌙</button>
         </div>
@@ -1032,6 +1269,24 @@
       <div class="sheet-foot">
         <button class="btn-outline" id="clearPicksBtn" type="button" style="color:var(--brand);">清空已挑</button>
         <button class="btn-fill" id="copyListBtn" type="button">复制菜单去点菜</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIY Pot Drawer -->
+  <div class="backdrop" id="diyModal" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="diyTitle">
+      <div class="sheet-head">
+        <div>
+          <h2 class="sheet-title" id="diyTitle">🧪 0元清水锅 · 神仙小料台配方</h2>
+          <div style="font-size:11.5px;color:var(--ink-3);margin-top:2px;">1格付费 + 3格清水 · 站在小料台前边舀边打勾</div>
+        </div>
+        <button class="tool-btn" id="closeDiyBtn" type="button">关闭</button>
+      </div>
+      <div class="sheet-body" id="diyBody"></div>
+      <div class="sheet-foot">
+        <button class="btn-outline" id="diyResetBtn" type="button">重置本格打勾</button>
+        <button class="btn-fill" id="diyCopyBtn" type="button">复制本格配方</button>
       </div>
     </div>
   </div>
@@ -1228,6 +1483,75 @@
       const STORAGE_KEY = 'hdl_full_menu_v2';
       const MAX_DISCOUNT_YUAN = 1000;
 
+      const DIY_RECIPES = {
+        sukiyaki: {
+          id: 'sukiyaki',
+          short: '日式寿喜锅',
+          sub: '涮肥牛/响铃卷封神',
+          badge: '清水格 ①',
+          bonus: '免费外挂：找服务员要几片免费「洋葱 / 白萝卜片」丢进去煮，和日料店一模一样！',
+          ings: [
+            ['酱油 / 生抽', '4~5 勺', '约小料碗底铺满 1/3'],
+            ['蚝油', '1.5 勺', '提鲜增稠，别超过 2 勺防发咸'],
+            ['白砂糖', '2 满勺', '或小糖包 3~4 包，甜味是灵魂'],
+            ['牛肉粒', '2 满勺', '煮出肉香油脂，汤底瞬间厚实'],
+            ['葱花 + 蒜泥', '各 1 勺', '去腻增香'],
+            ['香油', '半勺', '点睛提香']
+          ]
+        },
+        spicy: {
+          id: 'spicy',
+          short: '醇厚香辣红汤',
+          sub: '涮毛肚/鸭血/土豆绝配',
+          badge: '清水格 ②',
+          bonus: '关键一步：所有料拌匀后放进滚沸清水里煮足 3 分钟，让红油和底酱彻底化开再涮菜！',
+          ings: [
+            ['香菇酱 / 豆花酱 / 牛肉酱', '2 满勺', '选最浓的底酱打厚重底味'],
+            ['辣椒油（多舀辣椒碎）', '3~4 勺', '嗜辣再加 1 勺小米辣'],
+            ['花椒油 / 麻油', '1 勺', '出灵魂麻香'],
+            ['蒜泥 + 葱花', '1.5勺 + 1勺', '提香去腥'],
+            ['蚝油 + 牛肉粒', '1勺 + 1.5勺', '鲜香厚底'],
+            ['熟芝麻 + 花生碎', '各 1 勺', '越煮越香'],
+            ['盐 + 鸡精', '各半小勺', '先少放，煮开尝味再补']
+          ]
+        },
+        thai: {
+          id: 'thai',
+          short: '泰式酸辣锅',
+          sub: '解腻涮虾滑/巴沙鱼一绝',
+          badge: '清水格 ③',
+          bonus: '免费外挂：找服务员要「2~3 片新鲜柠檬」挤汁丢进锅里，瞬间变身冬阴功风味！',
+          ings: [
+            ['陈醋 / 香醋', '3~4 勺', '煮开会挥发一半酸度，别手软'],
+            ['小米辣', '1~1.5 勺', '按能吃辣程度增减'],
+            ['蒜泥 + 芹菜末', '各 1.5 勺', '泰式清爽香气核心'],
+            ['香菜 + 葱花', '各 1 勺', '不吃香菜可换双倍葱花'],
+            ['生抽 + 蚝油', '1.5勺 + 1勺', '打底提鲜'],
+            ['白砂糖 + 盐', '1勺 + 半小勺', '糖能把尖酸压成高级酸甜']
+          ]
+        },
+        mushroom: {
+          id: 'mushroom',
+          short: '菌菇海鲜鲜汤',
+          sub: '不辣清鲜 · 煮面涮菜绝佳',
+          badge: '备选替换',
+          bonus: '免费外挂：找服务员要几颗免费「红枣 + 枸杞」丢进锅里，越煮越鲜甜！',
+          ings: [
+            ['菌菇酱 / 香菇酱', '2 满勺', '菌香浓郁核心'],
+            ['XO 酱 / 海鲜酱', '1.5 勺', '瞬间拉高鲜度'],
+            ['牛肉粒', '2 满勺', '增加肉汤醇厚感'],
+            ['葱花 + 芹菜末', '各 1 勺', '清香提味'],
+            ['盐 + 鸡精', '各半小勺', '煮开 5 分钟即可开喝']
+          ]
+        }
+      };
+
+      const RESCUE_TIPS = {
+        bland: '👉 偏淡救急：先补「半小勺盐 + 1 勺生抽」，如果水太满顺手舀出 2 勺清汤，再滚 1 分钟立刻变浓！',
+        salty: '👉 偏咸救急：别慌！直接让服务员往这一格冲 1~2 勺白开水（或丢两片白菜/冬瓜进去吸盐）。',
+        sharp: '👉 太酸/太辣救急：加「半勺白糖 + 1 勺牛肉粒」能瞬间把尖酸和燥辣压成柔和香醇。'
+      };
+
       const defaultState = {
         rate: 0.69,
         customRate: 0.75,
@@ -1238,6 +1562,10 @@
         diners: 2,
         picks: {},          // `${id}::${pIdx}` -> qty
         overrides: {},      // `${id}::${pIdx}` -> custom original price
+        diyActive: 'sukiyaki',
+        diySlot3: 'thai',   // 'thai' | 'mushroom'
+        diyChecked: {},     // `${recipeId}::${idx}` -> true
+        diyRescue: null,
         theme: null
       };
 
@@ -1490,6 +1818,7 @@
                   </div>
                 </div>
                 <div class="portions">${portionsHtml}</div>
+                ${item.id === 'p_water' ? `<button class="diy-egg" data-open-diy="1" type="button"><span>✨ 0元清水变神锅：打开小料台精准勺数打勾配方</span><span>去调锅 ›</span></button>` : ''}
               </article>
             `;
           }
@@ -1674,8 +2003,12 @@
         });
       }, { passive: true });
 
-      // Dish Pane Delegation (+ / - / Edit Price / Sauce Disc Toggle)
+      // Dish Pane Delegation (+ / - / Edit Price / Sauce Disc Toggle / DIY Easter Egg)
       dishPane.addEventListener('click', e => {
+        if (e.target.closest('[data-open-diy]')) {
+          openDiyModal();
+          return;
+        }
         if (e.target.closest('#sauceDiscToggle')) {
           state.sauceDisc = !state.sauceDisc;
           renderAll(true);
@@ -1713,6 +2046,163 @@
           toggleModal('inputModal', true);
           setTimeout(() => { inp.focus(); inp.select(); }, 40);
         }
+      });
+
+      // DIY Pot Interactive Drawer
+      function renderDiyModal() {
+        const body = document.getElementById('diyBody');
+        const activeId = state.diyActive || 'sukiyaki';
+        const rec = DIY_RECIPES[activeId] || DIY_RECIPES.sukiyaki;
+        const slot3 = DIY_RECIPES[state.diySlot3 === 'mushroom' ? 'mushroom' : 'thai'];
+
+        const countDone = (rid) => {
+          const list = DIY_RECIPES[rid].ings;
+          let d = 0;
+          list.forEach((_, i) => { if (state.diyChecked[`${rid}::${i}`]) d++; });
+          return { done: d, total: list.length };
+        };
+
+        const curProg = countDone(rec.id);
+        const pct = Math.round((curProg.done / curProg.total) * 100);
+        const s1 = countDone('sukiyaki');
+        const s2 = countDone('spicy');
+        const s3 = countDone(slot3.id);
+
+        const ingsHtml = rec.ings.map((row, i) => {
+          const k = `${rec.id}::${i}`;
+          const done = !!state.diyChecked[k];
+          return `
+            <button class="ing-item ${done ? 'done' : ''}" data-diy-check="${k}" type="button">
+              <div class="ing-left">
+                <span class="ing-check">${done ? '✓' : ''}</span>
+                <div>
+                  <div class="ing-name">${row[0]}</div>
+                  <div class="ing-tip">${row[2]}</div>
+                </div>
+              </div>
+              <span class="ing-dose num">${row[1]}</span>
+            </button>
+          `;
+        }).join('');
+
+        body.innerHTML = `
+          <div style="font-size:12px;color:var(--ink-2);background:var(--surface-soft);padding:7px 10px;border-radius:10px;margin-bottom:10px;">
+            💡 <strong>防翻车秘诀</strong>：海底捞不能点 4 个纯清水锅，点 <strong>1格付费 + 3格清水</strong> 最香！调料前先舀掉一点水留 <strong>6~7 分满</strong>，1 勺 = 小料台标准金属小勺。
+          </div>
+
+          <div class="pot-quad" aria-label="四宫格布局">
+            <div class="pot-cell paid">
+              <div class="pot-cell-tag"><span>付费必点格</span><span>约 ¥19.3</span></div>
+              <div class="pot-cell-name">🍅 招牌番茄锅</div>
+              <div class="pot-cell-sub">浓汤调不出，配牛肉粒泡饭绝</div>
+            </div>
+            <button class="pot-cell ${activeId === 'sukiyaki' ? 'active' : ''}" data-diy-tab="sukiyaki" type="button">
+              <div class="pot-cell-tag"><span>清水格 ①</span><span class="num">${s1.done}/${s1.total}</span></div>
+              <div class="pot-cell-name">🍲 日式寿喜锅</div>
+              <div class="pot-cell-sub">甜咸浓郁 · 涮肥牛绝配</div>
+            </button>
+            <button class="pot-cell ${activeId === 'spicy' ? 'active' : ''}" data-diy-tab="spicy" type="button">
+              <div class="pot-cell-tag"><span>清水格 ②</span><span class="num">${s2.done}/${s2.total}</span></div>
+              <div class="pot-cell-name">🌶️ 醇厚香辣红汤</div>
+              <div class="pot-cell-sub">涮毛肚/鸭肠/鸭血</div>
+            </button>
+            <button class="pot-cell ${activeId === slot3.id ? 'active' : ''}" data-diy-tab="${slot3.id}" type="button">
+              <div class="pot-cell-tag"><span>清水格 ③</span><span class="num">${s3.done}/${s3.total}</span></div>
+              <div class="pot-cell-name">${slot3.id === 'thai' ? '🍋 泰式酸辣锅' : '🍄 菌菇海鲜鲜汤'}</div>
+              <div class="pot-cell-sub">${slot3.sub}</div>
+            </button>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px;">
+            <div style="font-size:14.5px;font-weight:800;">当前配料：${rec.short} <span class="num" style="font-size:12px;color:var(--save);font-weight:700;">(${curProg.done}/${curProg.total})</span></div>
+            ${activeId === 'thai' || activeId === 'mushroom' ? `<button class="mini-toggle" data-swap-slot3="1" type="button">换${activeId === 'thai' ? '不辣菌菇汤' : '泰式酸辣锅'} ⇄</button>` : ''}
+          </div>
+          <div class="diy-prog-bar"><div class="diy-prog-fill" style="width:${pct}%"></div></div>
+
+          <div class="ing-list">${ingsHtml}</div>
+
+          ${curProg.done === curProg.total ? `<div class="diy-done-banner">🎉 本格全部配齐！倒进 6~7 分满的清水格，大火滚沸 3 分钟开涮，香迷糊了！</div>` : ''}
+
+          <div class="diy-bonus">✨ ${rec.bonus}</div>
+
+          <div class="diy-rescue">
+            <span style="font-size:12px;color:var(--ink-3);font-weight:650;">煮开尝一口：</span>
+            <button class="rescue-chip ${state.diyRescue === 'bland' ? 'on' : ''}" data-rescue="bland" type="button">觉得偏淡</button>
+            <button class="rescue-chip ${state.diyRescue === 'salty' ? 'on' : ''}" data-rescue="salty" type="button">觉得偏咸</button>
+            <button class="rescue-chip ${state.diyRescue === 'sharp' ? 'on' : ''}" data-rescue="sharp" type="button">太酸/太辣</button>
+          </div>
+          ${state.diyRescue ? `<div class="rescue-answer">${RESCUE_TIPS[state.diyRescue]}</div>` : ''}
+        `;
+      }
+
+      function openDiyModal() {
+        renderDiyModal();
+        toggleModal('diyModal', true);
+      }
+
+      document.getElementById('diyTopBtn').addEventListener('click', openDiyModal);
+      document.getElementById('closeDiyBtn').addEventListener('click', () => toggleModal('diyModal', false));
+      document.getElementById('diyModal').addEventListener('click', e => {
+        if (e.target.id === 'diyModal') toggleModal('diyModal', false);
+      });
+
+      document.getElementById('diyBody').addEventListener('click', e => {
+        const tab = e.target.closest('[data-diy-tab]');
+        if (tab) {
+          state.diyActive = tab.dataset.diyTab;
+          state.diyRescue = null;
+          saveState();
+          renderDiyModal();
+          return;
+        }
+        if (e.target.closest('[data-swap-slot3]')) {
+          state.diySlot3 = state.diySlot3 === 'mushroom' ? 'thai' : 'mushroom';
+          state.diyActive = state.diySlot3;
+          state.diyRescue = null;
+          saveState();
+          renderDiyModal();
+          return;
+        }
+        const chk = e.target.closest('[data-diy-check]');
+        if (chk) {
+          const k = chk.dataset.diyCheck;
+          state.diyChecked[k] = !state.diyChecked[k];
+          if (!state.diyChecked[k]) delete state.diyChecked[k];
+          saveState();
+          renderDiyModal();
+          return;
+        }
+        const rsc = e.target.closest('[data-rescue]');
+        if (rsc) {
+          const rk = rsc.dataset.rescue;
+          state.diyRescue = state.diyRescue === rk ? null : rk;
+          renderDiyModal();
+        }
+      });
+
+      document.getElementById('diyResetBtn').addEventListener('click', () => {
+        const rid = state.diyActive || 'sukiyaki';
+        Object.keys(state.diyChecked).forEach(k => { if (k.startsWith(rid + '::')) delete state.diyChecked[k]; });
+        saveState();
+        renderDiyModal();
+        showToast('已重置本格打勾进度');
+      });
+
+      document.getElementById('diyCopyBtn').addEventListener('click', async () => {
+        const rec = DIY_RECIPES[state.diyActive || 'sukiyaki'];
+        const lines = [
+          `🧪 海底捞清水锅自制 · ${rec.short}`,
+          '（水量留 6~7 分满，1 勺 = 小料台标准小勺）',
+          ...rec.ings.map(r => `· ${r[0]}：${r[1]}（${r[2]}）`),
+          rec.bonus
+        ];
+        const txt = lines.join('\n');
+        try { await navigator.clipboard.writeText(txt); } catch {
+          const ta = document.createElement('textarea');
+          ta.value = txt; document.body.appendChild(ta); ta.select();
+          document.execCommand('copy'); document.body.removeChild(ta);
+        }
+        showToast(`已复制「${rec.short}」配方`);
       });
 
       // Theme & Rules
@@ -1837,6 +2327,7 @@
       updateClock();
       setInterval(updateClock, 30000);
       renderAll(false);
+      if (location.hash === '#diy') openDiyModal();
     })();
   </script>
 </body>
