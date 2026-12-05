@@ -1338,6 +1338,262 @@
       border-radius: 8px;
     }
 
+    /* Micro-feature 1: Cook Timer */
+    .cook-tag {
+      border: 1px solid rgba(214, 51, 36, 0.22);
+      background: var(--surface-warm);
+      color: var(--brand);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1.5px 6px;
+      border-radius: 99px;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      white-space: nowrap;
+      transition: transform 90ms var(--ease);
+    }
+
+    .cook-tag:active { transform: scale(0.92); }
+
+    .timer-strip {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-top: 2px;
+    }
+
+    .timer-strip.show { display: flex; }
+    .timer-strip::-webkit-scrollbar { display: none; }
+
+    .t-pill {
+      flex-shrink: 0;
+      border: 1px solid rgba(214, 51, 36, 0.3);
+      background: var(--surface-warm);
+      color: var(--brand);
+      border-radius: 99px;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 750;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .t-pill.done {
+      background: var(--save);
+      border-color: var(--save);
+      color: #fff;
+      animation: pricePop 450ms ease infinite alternate;
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .t-preset {
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 9px 6px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: transform 90ms var(--ease), border-color 120ms;
+    }
+
+    .t-preset:active { transform: scale(0.95); border-color: var(--brand); }
+
+    .t-preset-sec {
+      font-size: 15px;
+      font-weight: 850;
+      color: var(--brand);
+    }
+
+    .t-preset-name {
+      font-size: 12.5px;
+      font-weight: 750;
+      color: var(--ink);
+    }
+
+    .t-preset-pot {
+      font-size: 10.5px;
+      color: var(--ink-3);
+    }
+
+    .active-timer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-warm);
+      border: 1px solid rgba(214, 51, 36, 0.25);
+      margin-bottom: 7px;
+    }
+
+    .active-timer-row.done {
+      background: var(--save-soft);
+      border-color: rgba(24, 122, 72, 0.45);
+    }
+
+    /* Micro-feature 2: Fullness Meter & Smart Half->Full Upgrade */
+    .fullness-box {
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: var(--surface-soft);
+      margin-bottom: 10px;
+      font-size: 12.5px;
+    }
+
+    .fullness-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .fullness-bar {
+      height: 7px;
+      border-radius: 99px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .fullness-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 220ms var(--ease);
+    }
+
+    .upgrade-tip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--warn-soft);
+      color: var(--warn);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 9px;
+    }
+
+    .upgrade-btn {
+      border: none;
+      background: var(--warn);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 750;
+      padding: 5px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Micro-feature 3: Waiter Freebie Script Builder */
+    .freebie-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 650;
+      padding: 5px 9px;
+      border-radius: 9px;
+      transition: transform 90ms var(--ease), background 110ms;
+    }
+
+    .freebie-btn.on {
+      border-color: rgba(24, 122, 72, 0.4);
+      background: var(--save-soft);
+      color: var(--save);
+    }
+
+    .script-box {
+      margin-top: 9px;
+      padding: 10px 11px;
+      border-radius: 11px;
+      background: var(--surface-warm);
+      border: 1px dashed rgba(214, 51, 36, 0.35);
+      font-size: 13px;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    /* Micro-feature 4: Real iPad Bill Verifier */
+    .bill-verify-box {
+      margin-top: 12px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bv-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .bv-field {
+      width: 100%;
+      height: 38px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      padding: 0 9px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .bv-field:focus { border-color: var(--brand); }
+
+    .bv-res {
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .pay-check-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .pay-chk {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-size: 11.5px;
+      font-weight: 650;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+
+    .pay-chk.on {
+      border-color: rgba(24, 122, 72, 0.4);
+      background: var(--save-soft);
+      color: var(--save);
+    }
+
     @media (hover: hover) and (pointer: fine) {
       .tool-btn:hover, .p-btn:not(.has):hover { background: var(--surface-soft); }
       .cat-item:not(.active):hover { background: rgba(31, 25, 21, 0.04); }
@@ -1359,13 +1615,14 @@
           </div>
         </div>
         <div class="head-tools">
+          <button class="tool-btn" id="timerTopBtn" type="button">⏱ 涮表</button>
           <button class="tool-btn" id="diyTopBtn" type="button" style="border-color:rgba(214,51,36,0.32);color:var(--brand);background:var(--surface-warm);">✨ 攻略</button>
-          <button class="tool-btn" id="ruleBtn" type="button">规则</button>
           <button class="tool-btn" id="themeBtn" type="button" aria-label="切换夜间模式">🌙</button>
         </div>
       </div>
 
       <button class="live-pill" id="liveRulePill" type="button">正在核对 6.9 折时段…</button>
+      <div class="timer-strip" id="timerStrip" aria-live="polite"></div>
 
       <div class="switch-row">
         <div class="seg" role="tablist" aria-label="菜单折扣切换">
@@ -1424,12 +1681,46 @@
             <button class="p-btn" id="dinerPlus" type="button">+</button>
           </div>
         </div>
+        <div id="fullnessWrap"></div>
+        <div id="upgradeWrap"></div>
         <div id="receiptWrap"></div>
+        <div class="bill-verify-box">
+          <div style="font-size:13px;font-weight:800;color:var(--ink);">🧾 买单前 · 桌上 iPad 实账核对</div>
+          <div class="bv-row">
+            <input class="bv-field num" id="bvTotal" type="text" inputmode="decimal" placeholder="iPad总账单 ¥" />
+            <input class="bv-field num" id="bvNoDisc" type="text" inputmode="decimal" placeholder="不参折酒水 ¥(默认0)" />
+          </div>
+          <div class="bv-res num" id="bvResult">
+            <span style="color:var(--ink-3);font-weight:600;">输入 iPad 账单秒算应扣实付</span>
+          </div>
+          <div class="pay-check-row" id="payChecks">
+            <button class="pay-chk" data-pchk="time" type="button">☐ 已过00:00开台</button>
+            <button class="pay-chk" data-pchk="coupon" type="button">☐ 支付宝已领6.9折券</button>
+            <button class="pay-chk" data-pchk="self" type="button">☐ 本人支付宝扫码</button>
+          </div>
+        </div>
       </div>
       <div class="sheet-foot">
         <button class="btn-outline" id="clearPicksBtn" type="button" style="color:var(--brand);">清空已挑</button>
         <button class="btn-fill" id="copyListBtn" type="button">复制菜单去点菜</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Cook Timer Drawer -->
+  <div class="backdrop" id="timerModal" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="timerTitle">
+      <div class="sheet-head">
+        <div>
+          <h2 class="sheet-title" id="timerTitle">⏱️ 精准涮菜倒计时（防煮老神器）</h2>
+          <div style="font-size:11.5px;color:var(--ink-3);margin-top:2px;">支持多道菜同时倒数 · 关掉弹窗后顶部会保留浮条</div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="tool-btn" id="soundToggleBtn" type="button">🔊 铃声</button>
+          <button class="tool-btn" id="closeTimerBtn" type="button">关闭</button>
+        </div>
+      </div>
+      <div class="sheet-body" id="timerBody"></div>
     </div>
   </div>
 
@@ -1907,10 +2198,52 @@
         { title: '🍉 暴打水果冰冰茶', tag: '解腻神器', body: '杯子里放几块小料台西瓜/哈密瓜/菠萝捣出汁，找服务员要满满一杯冰块，倒进酸梅汤或自带乌龙茶/红茶，3 秒喝出 25 块果茶！' }
       ];
 
+      // Cook time map (seconds + hint) for key hotpot dishes
+      const COOK_TIMES = {
+        b_xianglin: { sec: 3, label: '3秒', pot: '吸汁快捞' },
+        m_diaolong: { sec: 8, label: '8秒', pot: '变色即捞' },
+        l_yachang: { sec: 10, label: '10秒', pot: '微卷即脆' },
+        o_echang: { sec: 12, label: '12秒', pot: '微卷即脆' },
+        l_maodu: { sec: 15, label: '15秒', pot: '七上八下' },
+        o_qianceng: { sec: 15, label: '15秒', pot: '挂汁爽脆' },
+        l_huanghou: { sec: 20, label: '20秒', pot: '微卷弹牙' },
+        l_feiniu: { sec: 18, label: '18秒', pot: '变色即嫩' },
+        m_jingpin: { sec: 18, label: '18秒', pot: '变色即嫩' },
+        m_xuehua: { sec: 15, label: '15秒', pot: '最嫩火候' },
+        m_gaoyang: { sec: 18, label: '18秒', pot: '变色即熟' },
+        r_haidai: { sec: 10, label: '10秒', pot: '滑嫩脆爽' },
+        l_huaniu: { sec: 45, label: '45秒', pot: '久煮不老' },
+        l_basa: { sec: 60, label: '1分钟', pot: '翻白即嫩' },
+        l_xiashua: { sec: 150, label: '2分半', pot: '浮起再煮30秒' },
+        s_heihuxia: { sec: 150, label: '2分半', pot: '浮起再煮30秒' },
+        b_mianjin: { sec: 240, label: '4分钟', pot: '塞虾滑煮透' },
+        o_yaxue: { sec: 300, label: '5分钟', pot: '冷锅下最嫩' },
+        r_tudou: { sec: 90, label: '1分半', pot: '脆片/粉糯3分' },
+        o_naohua: { sec: 720, label: '12分钟', pot: '红汤慢煮防忘' }
+      };
+
+      const TIMER_PRESETS = [
+        { name: '响铃卷', sec: 3, pot: '烫3秒即捞' },
+        { name: '鲜切吊龙', sec: 8, pot: '8秒最嫩' },
+        { name: '捞派鸭肠', sec: 10, pot: '10秒脆爽' },
+        { name: '脆脆毛肚', sec: 15, pot: '七上八下' },
+        { name: '肥牛/羊肉', sec: 18, pot: '变色就捞' },
+        { name: '巴沙鱼片', sec: 60, pot: '1分钟极嫩' },
+        { name: '虾滑/面筋球', sec: 180, pot: '3分钟爆汁' },
+        { name: '捞派鸭血', sec: 300, pot: '5分钟滑嫩' },
+        { name: '红汤猪脑花', sec: 720, pot: '12分防忘' }
+      ];
+
       const FREEBIES = [
-        '番茄锅免费加浓', '新鲜柠檬片（调酸辣锅/海鲜汁）', '白萝卜/洋葱片（煮寿喜锅）',
-        '红枣 & 枸杞（煮菌汤）', '满满一杯冰块', '黑胡椒粉 / 椒盐',
-        '免费宝宝面 / 小米粥', '免费冰淇淋 / 锅巴小零食', '一次性围裙 / 手机袋 / 发绳 / 眼镜布'
+        { id: 'f_tomato', label: '番茄锅加浓', phrase: '番茄锅稍微加浓一点' },
+        { id: 'f_radish', label: '白萝卜/洋葱片(煮寿喜)', phrase: '几片白萝卜片和洋葱' },
+        { id: 'f_lemon', label: '新鲜柠檬片(调酸辣)', phrase: '2~3片新鲜柠檬' },
+        { id: 'f_dates', label: '红枣枸杞(煮菌汤)', phrase: '几颗红枣枸杞' },
+        { id: 'f_ice', label: '满满一杯冰块', phrase: '一大杯冰块' },
+        { id: 'f_pepper', label: '黑胡椒粉/椒盐', phrase: '一点黑胡椒粉' },
+        { id: 'f_egg', label: '生鸡蛋(滑蛋/面筋)', phrase: '一颗生鸡蛋' },
+        { id: 'f_porridge', label: '免费宝宝面/小米粥', phrase: '一小碗小米粥' },
+        { id: 'f_kit', label: '围裙/手机袋/发绳', phrase: '一次性围裙和手机防油袋' }
       ];
 
       const RESCUE_TIPS = {
@@ -1934,6 +2267,9 @@
         sauceActive: 's_noodle',
         diyChecked: {},     // `${id}::${idx}` -> true
         diyRescue: null,
+        freebiePicks: ['f_tomato', 'f_radish', 'f_lemon'],
+        payChecks: {},
+        soundOn: true,
         theme: null
       };
 
@@ -2172,6 +2508,7 @@
               `;
             }).join('');
 
+            const ct = COOK_TIMES[item.id];
             html += `
               <article class="dish-row ${itemPicked ? 'picked' : ''}">
                 <div class="dish-top">
@@ -2181,6 +2518,7 @@
                       ${item.hot ? '<span class="badge badge-hot">招牌</span>' : ''}
                       ${item.free ? '<span class="badge badge-free">免费</span>' : ''}
                       ${!discOk ? '<span class="badge badge-nodisc">不参折</span>' : ''}
+                      ${ct ? `<button class="cook-tag" data-quick-timer="${item.name.replace(/（.*）/, '')}" data-sec="${ct.sec}" type="button" title="点一下直接开启 ${ct.label} 涮菜倒计时">⏱ ${ct.label}</button>` : ''}
                     </div>
                     <div class="dish-desc">${item.desc}</div>
                   </div>
@@ -2225,6 +2563,68 @@
       function renderReceiptModal() {
         const t = computePicks();
         document.getElementById('dinerNum').textContent = state.diners;
+
+        // 1. Fullness meter (excluding pots & drinks & sauces)
+        let foodUnits = 0;
+        for (const item of MENU) {
+          if (item.cat === 'pot' || item.cat === 'drink') continue;
+          item.p.forEach((po, idx) => {
+            const q = state.picks[`${item.id}::${idx}`] || 0;
+            if (!q) return;
+            const w = po[0] === '整份' ? 2 : (po[0] === '半份' ? 1 : 0.8);
+            foodUnits += q * w;
+          });
+        }
+        const ideal = state.diners * 4.5; // ~4.5 half-dishes per person = 8-fen full
+        const ratio = ideal > 0 ? foodUnits / ideal : 0;
+        let fLabel = '还没点菜', fColor = 'var(--ink-3)', fHint = '';
+        if (foodUnits > 0) {
+          if (ratio < 0.65) { fLabel = '轻垫肚子（还能再加几盘）'; fColor = '#2563EB'; }
+          else if (ratio <= 1.15) { fLabel = '8 分饱黄金量 · 刚好不浪费'; fColor = 'var(--save)'; }
+          else if (ratio <= 1.45) { fLabel = '扶墙微撑 · 吃得很满足'; fColor = 'var(--warn)'; }
+          else { fLabel = '⚠️ 点偏多啦！建议先点这些不够再加'; fColor = 'var(--brand)'; }
+          fHint = `约 ${r2(foodUnits)} 份半份菜量`;
+        }
+        document.getElementById('fullnessWrap').innerHTML = foodUnits > 0 ? `
+          <div class="fullness-box">
+            <div class="fullness-head">
+              <span style="color:${fColor};">🍽️ ${fLabel}</span>
+              <span class="num" style="color:var(--ink-3);font-size:11.5px;">${fHint}</span>
+            </div>
+            <div class="fullness-bar"><div class="fullness-fill" style="width:${Math.min(100, Math.round(ratio * 78))}%;background:${fColor};"></div></div>
+          </div>
+        ` : '';
+
+        // 2. Smart Half -> Full money-saving alert
+        const upgrades = [];
+        for (const item of MENU) {
+          if (item.p.length === 2 && item.p[0][0] === '半份' && item.p[1][0] === '整份') {
+            const qHalf = state.picks[`${item.id}::0`] || 0;
+            if (qHalf >= 2) {
+              const pHalf = getOrigPrice(item, 0);
+              const pFull = getOrigPrice(item, 1);
+              const pairs = Math.floor(qHalf / 2);
+              const diff = r2((pHalf * 2 - pFull) * pairs);
+              if (diff > 0) upgrades.push({ id: item.id, name: item.name, pairs, diff });
+            }
+          }
+        }
+        document.getElementById('upgradeWrap').innerHTML = upgrades.map(u => `
+          <div class="upgrade-tip">
+            <span>💡 「${u.name}」点了 ${u.pairs * 2} 份半份，换 ${u.pairs} 份整份立省原价 ${fmtMenu(u.diff)}！</span>
+            <button class="upgrade-btn" data-upgrade-full="${u.id}" type="button">一键换整份</button>
+          </div>
+        `).join('');
+
+        // 3. Pay checklist state
+        document.querySelectorAll('#payChecks .pay-chk').forEach(b => {
+          const k = b.dataset.pchk;
+          const on = !!state.payChecks[k];
+          b.classList.toggle('on', on);
+          b.textContent = (on ? '✓ ' : '☐ ') + b.textContent.replace(/^[✓☐]\s*/, '');
+        });
+        updateBillVerify();
+
         const wrap = document.getElementById('receiptWrap');
         if (t.totalQty === 0) {
           wrap.innerHTML = `<div class="empty">还没挑选菜品，点菜单里的 + 就能把想吃的记进来</div>`;
@@ -2371,8 +2771,13 @@
         });
       }, { passive: true });
 
-      // Dish Pane Delegation (+ / - / Edit Price / Sauce Disc Toggle / DIY Easter Egg)
+      // Dish Pane Delegation (+ / - / Edit Price / Sauce Disc Toggle / DIY Easter Egg / Quick Cook Timer)
       dishPane.addEventListener('click', e => {
+        const qt = e.target.closest('[data-quick-timer]');
+        if (qt) {
+          startCookTimer(qt.dataset.quickTimer, Number(qt.dataset.sec));
+          return;
+        }
         const diyTrig = e.target.closest('[data-open-diy]');
         if (diyTrig) {
           openDiyModal(diyTrig.dataset.openDiy === 'pots' ? 'pots' : 'combos');
@@ -2597,21 +3002,41 @@
           return;
         }
 
-        // Tab 4: Hidden Hacks & Freebies
+        // Tab 4: Hidden Hacks & Interactive Waiter Freebies Script
         foot.style.display = 'none';
+        const pickedF = Array.isArray(state.freebiePicks) ? state.freebiePicks : [];
+        const selectedObjs = FREEBIES.filter(f => pickedF.includes(f.id));
+        const phrases = selectedObjs.map(x => x.phrase);
+        let scriptTxt = '点选上面任意免费项，会自动帮你拼好一句自然客气的话术，不怕服务员来了脑子一空～';
+        if (phrases.length === 1) {
+          scriptTxt = `「你好～麻烦帮我们${phrases[0].includes('加浓') ? phrases[0] : '拿' + phrases[0]}，谢谢啦！」`;
+        } else if (phrases.length > 1) {
+          const hasRich = selectedObjs[0].id === 'f_tomato';
+          if (hasRich) {
+            scriptTxt = `「你好～麻烦帮我们${phrases[0]}，再顺便拿${phrases.slice(1).join('、')}，谢谢啦！」`;
+          } else {
+            scriptTxt = `「你好～麻烦顺便帮我们拿${phrases.join('、')}，谢谢啦！」`;
+          }
+        }
+
         body.innerHTML = `
+          <article class="hack-card" style="border-color:rgba(24,122,72,0.32);background:var(--surface);">
+            <div class="hack-title"><span>🗣️ 社恐友好 · 一键生成找服务员要免费福利话术</span></div>
+            <div style="font-size:12px;color:var(--ink-3);">勾选你想顺便要的免费项，照着念或直接递给服务员看：</div>
+            <div class="freebie-grid">
+              ${FREEBIES.map(f => {
+                const on = pickedF.includes(f.id);
+                return `<button class="freebie-btn ${on ? 'on' : ''}" data-freebie="${f.id}" type="button">${on ? '✓ ' : '+ '}${f.label}</button>`;
+              }).join('')}
+            </div>
+            <div class="script-box">${scriptTxt}</div>
+          </article>
           ${HIDDEN_HACKS.map(h => `
             <article class="hack-card">
               <div class="hack-title"><span>${h.title}</span><span class="hack-tag">${h.tag}</span></div>
               <div class="hack-body">${h.body}</div>
             </article>
           `).join('')}
-          <article class="hack-card" style="border-color:rgba(24,122,72,0.28);background:var(--surface);">
-            <div class="hack-title"><span>🎁 可向服务员免费要的隐藏福利</span></div>
-            <div class="freebie-grid">
-              ${FREEBIES.map(f => `<span class="freebie-chip">✓ ${f}</span>`).join('')}
-            </div>
-          </article>
         `;
       }
 
@@ -2637,6 +3062,18 @@
       });
 
       document.getElementById('diyBody').addEventListener('click', e => {
+        const fb = e.target.closest('[data-freebie]');
+        if (fb) {
+          const fid = fb.dataset.freebie;
+          const arr = Array.isArray(state.freebiePicks) ? [...state.freebiePicks] : [];
+          const idx = arr.indexOf(fid);
+          if (idx >= 0) arr.splice(idx, 1);
+          else arr.push(fid);
+          state.freebiePicks = arr;
+          saveState();
+          renderDiyModal();
+          return;
+        }
         const applyBtn = e.target.closest('[data-apply-combo]');
         if (applyBtn) {
           const combo = ORDER_COMBOS.find(c => c.id === applyBtn.dataset.applyCombo);
@@ -2721,6 +3158,197 @@
         showToast(`已复制「${label}」`);
       });
 
+      // Multi-dish Cook Timer Engine (Web Audio chime + vibrate)
+      let activeTimers = []; // { id, name, endAt, totalSec, notified }
+      let audioCtx = null;
+
+      function playChime() {
+        if (!state.soundOn) return;
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          [880, 1174.66, 1318.5].forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+            const t0 = audioCtx.currentTime + i * 0.11;
+            gain.gain.setValueAtTime(0.001, t0);
+            gain.gain.exponentialRampToValueAtTime(0.18, t0 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.32);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(t0);
+            osc.stop(t0 + 0.34);
+          });
+        } catch {}
+        try { if (navigator.vibrate) navigator.vibrate([160, 80, 160]); } catch {}
+      }
+
+      function fmtTimer(sec) {
+        const s = Math.max(0, Math.ceil(sec));
+        const m = Math.floor(s / 60), rem = s % 60;
+        return m > 0 ? `${m}:${String(rem).padStart(2, '0')}` : `${rem}s`;
+      }
+
+      function startCookTimer(name, sec) {
+        // Warm up WebAudio on user gesture
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx && !audioCtx) audioCtx = new Ctx();
+          if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        } catch {}
+        activeTimers.unshift({
+          id: 'tm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+          name,
+          totalSec: sec,
+          endAt: Date.now() + sec * 1000,
+          notified: false
+        });
+        renderTimers();
+        showToast(`⏱️ 开始计时：${name}（${fmtTimer(sec)}）`);
+      }
+
+      function renderTimers() {
+        const now = Date.now();
+        const strip = document.getElementById('timerStrip');
+        strip.classList.toggle('show', activeTimers.length > 0);
+
+        if (activeTimers.length > 0) {
+          strip.innerHTML = activeTimers.map(tm => {
+            const rem = (tm.endAt - now) / 1000;
+            const isDone = rem <= 0;
+            if (isDone && !tm.notified) {
+              tm.notified = true;
+              playChime();
+              showToast(`🥢 「${tm.name}」时间到，快捞起来！`);
+            }
+            return `
+              <button class="t-pill num ${isDone ? 'done' : ''}" data-dismiss-timer="${tm.id}" type="button">
+                <span>${isDone ? '🥢 快捞!' : '⏱'} ${tm.name} ${isDone ? '' : fmtTimer(rem)}</span>
+                <span style="opacity:0.75;">×</span>
+              </button>
+            `;
+          }).join('');
+        }
+
+        const modal = document.getElementById('timerModal');
+        if (!modal.classList.contains('open')) return;
+        document.getElementById('soundToggleBtn').textContent = state.soundOn ? '🔊 铃声开' : '🔇 静音';
+
+        const activeHtml = activeTimers.length ? `
+          <div style="margin-bottom:12px;">
+            <div style="font-size:12px;font-weight:750;color:var(--ink-2);margin-bottom:6px;">正在锅里涮（点右侧可收掉）：</div>
+            ${activeTimers.map(tm => {
+              const rem = (tm.endAt - now) / 1000;
+              const isDone = rem <= 0;
+              return `
+                <div class="active-timer-row ${isDone ? 'done' : ''}">
+                  <div>
+                    <div style="font-size:14.5px;font-weight:800;">${isDone ? '🥢 快捞起来！' : '🍲 '}${tm.name}</div>
+                    <div style="font-size:11.5px;color:var(--ink-3);">原设 ${fmtTimer(tm.totalSec)}</div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <span class="num" style="font-size:20px;font-weight:850;color:${isDone ? 'var(--save)' : 'var(--brand)'};">${isDone ? '好了!' : fmtTimer(rem)}</span>
+                    <button class="tool-btn" data-dismiss-timer="${tm.id}" type="button">捞了</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        ` : '';
+
+        document.getElementById('timerBody').innerHTML = `
+          ${activeHtml}
+          <div style="font-size:12.5px;font-weight:750;color:var(--ink-2);margin-bottom:7px;">一键开涮（可同时点多个，比如边煮脑花边涮毛肚）：</div>
+          <div class="timer-grid">
+            ${TIMER_PRESETS.map(p => `
+              <button class="t-preset" data-start-preset="${p.name}" data-psec="${p.sec}" type="button">
+                <span class="t-preset-sec num">${fmtTimer(p.sec)}</span>
+                <span class="t-preset-name">${p.name}</span>
+                <span class="t-preset-pot">${p.pot}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div style="font-size:12px;color:var(--ink-3);text-align:center;">小彩蛋：在主菜单里直接点菜名旁的 <strong style="color:var(--brand);">⏱ 15秒</strong> 也能直接开跑计时！</div>
+        `;
+      }
+
+      setInterval(() => {
+        if (activeTimers.length > 0) renderTimers();
+      }, 250);
+
+      document.getElementById('timerTopBtn').addEventListener('click', () => {
+        toggleModal('timerModal', true);
+        renderTimers();
+      });
+      document.getElementById('closeTimerBtn').addEventListener('click', () => toggleModal('timerModal', false));
+      document.getElementById('timerModal').addEventListener('click', e => {
+        if (e.target.id === 'timerModal') toggleModal('timerModal', false);
+      });
+      document.getElementById('soundToggleBtn').addEventListener('click', () => {
+        state.soundOn = !state.soundOn;
+        saveState();
+        renderTimers();
+      });
+      document.getElementById('timerBody').addEventListener('click', e => {
+        const p = e.target.closest('[data-start-preset]');
+        if (p) { startCookTimer(p.dataset.startPreset, Number(p.dataset.psec)); return; }
+        const d = e.target.closest('[data-dismiss-timer]');
+        if (d) { activeTimers = activeTimers.filter(x => x.id !== d.dataset.dismissTimer); renderTimers(); }
+      });
+      document.getElementById('timerStrip').addEventListener('click', e => {
+        const d = e.target.closest('[data-dismiss-timer]');
+        if (d) { activeTimers = activeTimers.filter(x => x.id !== d.dataset.dismissTimer); renderTimers(); }
+      });
+
+      // Real iPad Bill Verifier & Upgrade Half->Full
+      function updateBillVerify() {
+        const total = parseFloat((document.getElementById('bvTotal').value || '').replace(/[^\d.]/g, ''));
+        const noDisc = parseFloat((document.getElementById('bvNoDisc').value || '').replace(/[^\d.]/g, '')) || 0;
+        const box = document.getElementById('bvResult');
+        if (!isFinite(total) || total <= 0) {
+          box.innerHTML = `<span style="color:var(--ink-3);font-weight:600;">输入 iPad 账单总金额，秒算支付宝应扣</span>`;
+          return;
+        }
+        const discPart = Math.max(0, r2(total - noDisc));
+        const saved = state.rate < 1 ? Math.min(r2(discPart * (1 - state.rate)), MAX_DISCOUNT_YUAN) : 0;
+        const pay = r2(total - saved);
+        const per = r2(pay / Math.max(1, state.diners));
+        box.innerHTML = `
+          <span>应扣 <strong style="color:var(--brand);font-size:16px;">${fmtExact(pay)}</strong> <span style="color:var(--save);font-size:12px;">(省${fmtMenu(saved)})</span></span>
+          <span style="font-size:12px;color:var(--ink-2);">AA ${fmtExact(per)}/人</span>
+        `;
+      }
+
+      document.getElementById('bvTotal').addEventListener('input', updateBillVerify);
+      document.getElementById('bvNoDisc').addEventListener('input', updateBillVerify);
+      document.getElementById('payChecks').addEventListener('click', e => {
+        const b = e.target.closest('[data-pchk]');
+        if (!b) return;
+        const k = b.dataset.pchk;
+        state.payChecks[k] = !state.payChecks[k];
+        saveState();
+        renderReceiptModal();
+      });
+      document.getElementById('upgradeWrap').addEventListener('click', e => {
+        const btn = e.target.closest('[data-upgrade-full]');
+        if (!btn) return;
+        const id = btn.dataset.upgradeFull;
+        const qHalf = state.picks[`${id}::0`] || 0;
+        const pairs = Math.floor(qHalf / 2);
+        if (pairs <= 0) return;
+        const rem = qHalf % 2;
+        if (rem === 0) delete state.picks[`${id}::0`];
+        else state.picks[`${id}::0`] = rem;
+        state.picks[`${id}::1`] = (state.picks[`${id}::1`] || 0) + pairs;
+        renderAll(false);
+        renderReceiptModal();
+        showToast('已一键换成更省钱的整份！');
+      });
+
       // Theme & Rules
       document.getElementById('themeBtn').addEventListener('click', () => {
         const cur = document.documentElement.getAttribute('data-theme');
@@ -2729,7 +3357,6 @@
         saveState();
       });
 
-      document.getElementById('ruleBtn').addEventListener('click', () => toggleModal('rulesModal', true));
       document.getElementById('liveRulePill').addEventListener('click', () => toggleModal('rulesModal', true));
       document.getElementById('closeRulesBtn').addEventListener('click', () => toggleModal('rulesModal', false));
       document.getElementById('rulesModal').addEventListener('click', e => {
@@ -2847,6 +3474,7 @@
       else if (location.hash === '#guide') openDiyModal('combos');
       else if (location.hash === '#sauces') openDiyModal('sauces');
       else if (location.hash === '#hacks') openDiyModal('hacks');
+      else if (location.hash === '#timer') { toggleModal('timerModal', true); renderTimers(); }
     })();
   </script>
 </body>
