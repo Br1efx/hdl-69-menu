@@ -2006,6 +2006,7 @@
 
       <div class="quick-ribbon" id="quickRibbon" aria-label="快捷功能直达">
         <button class="q-chip accent" data-quick-open="share" type="button">📥 输口令/分享</button>
+        <button class="q-chip" data-quick-open="custom" type="button">➕ 门店新品自填</button>
         <button class="q-chip" data-quick-open="combos" type="button">📋 懒人点菜局</button>
         <button class="q-chip" data-quick-open="pots" type="button">🍲 清水调锅</button>
         <button class="q-chip" data-quick-open="sauces" type="button">🥣 神仙蘸料</button>
@@ -2034,6 +2035,32 @@
     <div class="dock-btns">
       <button class="dock-btn-ghost" id="dockShareBtn" type="button">📥 输口令</button>
       <button class="dock-btn" id="openListBtn" type="button">✨ 选攻略</button>
+    </div>
+  </div>
+
+  <!-- Dedicated Instant Custom Store Dish Modal -->
+  <div class="backdrop" id="customDishModal" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="customDishTitle" style="max-width:420px;">
+      <div class="sheet-head">
+        <div>
+          <h2 class="sheet-title" id="customDishTitle">➕ 门店限定新品 · 2秒加入菜单</h2>
+          <div style="font-size:11.5px;color:var(--ink-3);margin-top:2px;">iPad 上看到地区限定/新品？输原价直接按当前折扣计价并记单</div>
+        </div>
+        <button class="tool-btn" id="closeCustomDishBtn" type="button">关闭</button>
+      </div>
+      <div class="sheet-body" style="display:flex;flex-direction:column;gap:10px;">
+        <input id="cdNameInput" class="search-input" style="padding:0 12px;height:40px;" type="text" placeholder="菜名（比如：新品鲜切牛腩）" />
+        <input id="cdPriceInput" class="search-input num" style="padding:0 12px;height:40px;" type="text" inputmode="decimal" placeholder="iPad 折前原价 ¥（必填）" />
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:10px;background:var(--surface-soft);font-size:13px;">
+          <span>这道菜是否参与 6.9 折？</span>
+          <button class="mini-toggle on" id="cdDiscToggle" type="button">参折 ✓</button>
+        </div>
+        <div id="cdPreview" class="num" style="font-size:13.5px;font-weight:750;color:var(--brand);padding:6px 10px;border-radius:9px;background:var(--surface-warm);">输入原价后实时显示折后价</div>
+      </div>
+      <div class="sheet-foot">
+        <button class="btn-outline" id="cancelCustomDishBtn" type="button">取消</button>
+        <button class="btn-fill" id="saveCustomDishBtn" type="button">加入我的点单</button>
+      </div>
     </div>
   </div>
 
@@ -2321,15 +2348,160 @@
         { id: 'd_soda', cat: 'drink', name: '可乐 / 雪碧 / 气泡水', desc: '饮料不参与 6.9 折', disc: false, p: [['1听', 6]] },
         { id: 'd_craft1', cat: 'drink', name: '海底捞德式小麦精酿啤酒', desc: '酒水不参与 6.9 折', disc: false, p: [['1瓶', 19]] },
         { id: 'd_craft2', cat: 'drink', name: '海底捞拉格 / 草莓果味精酿', desc: '酒水不参与 6.9 折', disc: false, p: [['1瓶', 18]] },
-        { id: 'd_beer', cat: 'drink', name: '乌苏 / 百威 / 青岛啤酒', desc: '酒水不参与 6.9 折', disc: false, p: [['1瓶', 15]] }
+        { id: 'd_beer', cat: 'drink', name: '乌苏 / 百威 / 青岛啤酒', desc: '酒水不参与 6.9 折', disc: false, p: [['1瓶', 15]] },
+
+        // ====== 2025-2026 全量扩展菜品（追加于尾部以 100% 兼容旧分享码槽位） ======
+        // 锅底扩展 (+10)
+        { id: 'p_suantang4', cat: 'pot', name: '四宫格 · 贵州雷山红酸汤锅', desc: '2025-2026爆火新品 · 木姜子红酸汤开胃解腻', hot: true, disc: true, p: [['1格', 26]] },
+        { id: 'p_niugu4', cat: 'pot', name: '四宫格 · 有料牛骨鲜汤锅', desc: '2025-2026新品 · 带肉牛脊骨鲜汤', hot: true, disc: true, p: [['1格', 36]] },
+        { id: 'p_tengjiao4', cat: 'pot', name: '四宫格 · 鲜椒 / 藤椒青椒锅', desc: '青花椒鲜麻清香', disc: true, p: [['1格', 30]] },
+        { id: 'p_oat4', cat: 'pot', name: '四宫格 · 燕麦奶 / 豆乳清汤锅', desc: '植物奶低脂清香，减脂热门', disc: true, p: [['1格', 28]] },
+        { id: 'p_yeziji4', cat: 'pot', name: '四宫格 · 椰子鸡锅底', desc: '鲜甜椰青汤底', disc: true, p: [['1格', 34]] },
+        { id: 'p_malamilk4', cat: 'pot', name: '四宫格 · 麻辣牛乳锅', desc: '奶香融合麻辣，温柔不呛', disc: true, p: [['1格', 32]] },
+        { id: 'p_shanye4', cat: 'pot', name: '四宫格 · 山野浓香菌菇锅', desc: '菌汤升级加浓版', disc: true, p: [['1格', 28]] },
+        { id: 'p_suantang_all', cat: 'pot', name: '全锅 · 贵州雷山红酸汤锅', desc: '酸辣开胃单一大锅', disc: true, p: [['整锅', 48]] },
+        { id: 'p_niugu_all', cat: 'pot', name: '全锅 · 有料牛骨鲜汤锅', desc: '带肉牛骨浓汤大锅', disc: true, p: [['整锅', 68]] },
+        { id: 'p_pork_all', cat: 'pot', name: '全锅 · 胡椒猪肚鸡锅', desc: '滋补暖胃大锅', disc: true, p: [['整锅', 74]] },
+
+        // 捞派特色扩展 (+8)
+        { id: 'l_heimaodu', cat: 'laopai', name: '捞派手撕黑毛肚', desc: '大叶片爽脆厚实，七上八下', hot: true, disc: true, p: [['半份', 38], ['整份', 74]] },
+        { id: 'l_yaxue_box', cat: 'laopai', name: '捞派鲜鸭血（升级盒装）', desc: '冷锅下 5 分钟，嫩如布丁', disc: true, p: [['半份', 16], ['整份', 30]] },
+        { id: 'l_cuiguxia', cat: 'laopai', name: '捞派脆骨虾滑', desc: '虾滑里藏脆鸡软骨，嘎嘣弹牙', disc: true, p: [['半份', 36], ['整份', 68]] },
+        { id: 'l_junggan', cat: 'laopai', name: '捞派麻辣小郡肝', desc: '腌制入味，脆嫩耐嚼', disc: true, p: [['半份', 24], ['整份', 46]] },
+        { id: 'l_huaji', cat: 'laopai', name: '捞派滑鸡片 / 嫩鸡肉', desc: '高蛋白低脂，久煮不柴', disc: true, p: [['半份', 22], ['整份', 42]] },
+        { id: 'l_feiniubig', cat: 'laopai', name: '捞派大片肥牛', desc: '加宽厚切，大口吃肉爽', disc: true, p: [['半份', 38], ['整份', 72]] },
+        { id: 'l_qianceng', cat: 'laopai', name: '捞派千层肚', desc: '细丝挂汁，15秒即捞', disc: true, p: [['半份', 36], ['整份', 70]] },
+        { id: 'l_shuangpin', cat: 'laopai', name: '捞派牛羊肉双拼', desc: '一次吃齐肥牛+羔羊', disc: true, p: [['整份', 68]] },
+
+        // 经典牛羊 & 禽肉扩展 (+18)
+        { id: 'm_chibing', cat: 'meat', name: '鲜切牛匙柄', desc: '明档现切 · 中间带脆筋，涮 10 秒', hot: true, disc: true, p: [['半份', 30], ['整份', 58]] },
+        { id: 'm_feipian', cat: 'meat', name: '鲜切牛肥胼', desc: '明档现切 · 脂香浓郁肥而不腻', disc: true, p: [['半份', 28], ['整份', 52]] },
+        { id: 'm_wuhuazhi', cat: 'meat', name: '鲜切牛五花趾', desc: '明档现切 · 筋多肉紧咯吱脆弹，涮 12 秒', hot: true, disc: true, p: [['半份', 34], ['整份', 64]] },
+        { id: 'm_sanpin', cat: 'meat', name: '鲜切牛肉三拼', desc: '吊龙+匙柄+嫩肉/五花趾一次尝全', hot: true, disc: true, p: [['整份', 74]] },
+        { id: 'm_xiongkou', cat: 'meat', name: '鲜切胸口朥（胸口油）', desc: '煮 2 分钟越煮越脆、满口奶香', disc: true, p: [['半份', 30], ['整份', 58]] },
+        { id: 'm_xianxuehua', cat: 'meat', name: '鲜切雪花牛肉', desc: '现点现切，纹路细腻多汁', disc: true, p: [['半份', 40], ['整份', 78]] },
+        { id: 'm_wagyu', cat: 'meat', name: 'M级雪花和牛', desc: '入口即化高阶肉盘', disc: true, p: [['半份', 52], ['整份', 98]] },
+        { id: 'm_shouqieyang', cat: 'meat', name: '鲜切羔羊肉 / 手切鲜羊肉', desc: '鲜嫩不散，清汤辣锅都绝', disc: true, p: [['半份', 36], ['整份', 68]] },
+        { id: 'm_taiyangyang', cat: 'meat', name: '太阳卷羊肉', desc: '经典肥瘦相间羊肉卷', disc: true, p: [['半份', 30], ['整份', 58]] },
+        { id: 'm_wuji', cat: 'meat', name: '鲜嫩乌鸡卷', desc: '小红书高赞必点 · 低脂细腻涮 15 秒', hot: true, disc: true, p: [['半份', 22], ['整份', 42]] },
+        { id: 'm_jituir', cat: 'meat', name: '去骨嫩鸡腿肉', desc: '嫩滑低卡，菌汤番茄锅绝搭', disc: true, p: [['半份', 20], ['整份', 38]] },
+        { id: 'm_zhangzhongbao', cat: 'meat', name: '脆嫩掌中宝（鸡脆骨）', desc: '咔嚓脆弹，越煮越入味', hot: true, disc: true, p: [['半份', 22], ['整份', 42]] },
+        { id: 'm_lufeichang', cat: 'meat', name: '秘制卤肥肠', desc: '软糯入味无异味，下辣锅/酸汤绝了', hot: true, disc: true, p: [['半份', 30], ['整份', 56]] },
+        { id: 'm_luniudu', cat: 'meat', name: '秘制卤牛肚 / 卤蹄筋', desc: '已卤熟，下锅热透软糯 Q 弹', disc: true, p: [['半份', 30], ['整份', 56]] },
+        { id: 'm_cuipichang', cat: 'meat', name: '脆皮肠 / 台湾小香肠', desc: '煮开花外脆里嫩爆肉汁', hot: true, disc: true, p: [['半份', 15], ['整份', 28]] },
+        { id: 'm_bacon', cat: 'meat', name: '烟熏培根卷', desc: '咸香脂润', disc: true, p: [['半份', 18], ['整份', 34]] },
+        { id: 'm_meilin', cat: 'meat', name: '梅林招牌午餐肉', desc: '经典肉感十足', disc: true, p: [['半份', 22], ['整份', 42]] },
+        { id: 'm_feiniufull', cat: 'meat', name: '特选肥牛（高性价比）', desc: '常规必点基础肥牛', disc: true, p: [['半份', 28], ['整份', 54]] },
+
+        // 毛肚内脏扩展 (+9)
+        { id: 'o_bingxian', cat: 'offal', name: '冰鲜鲜毛肚（大片）', desc: '新鲜脆弹无碱味', hot: true, disc: true, p: [['半份', 44], ['整份', 84]] },
+        { id: 'o_niuhuanghou', cat: 'offal', name: '厚切牛黄喉', desc: '比猪黄喉更脆厚弹牙', disc: true, p: [['半份', 36], ['整份', 68]] },
+        { id: 'o_zhuyao', cat: 'offal', name: '脆嫩鲜猪腰（腰花）', desc: '涮 25 秒配干碟超香', disc: true, p: [['半份', 26], ['整份', 50]] },
+        { id: 'o_zhugan', cat: 'offal', name: '鲜猪肝', desc: '细嫩粉糯', disc: true, p: [['半份', 18], ['整份', 34]] },
+        { id: 'o_zhuxue', cat: 'offal', name: '鲜猪血', desc: '嫩滑入味', disc: true, p: [['半份', 12], ['整份', 22]] },
+        { id: 'o_yazhen', cat: 'offal', name: '脆嫩鸭胗片', desc: '切花爽脆', disc: true, p: [['半份', 22], ['整份', 42]] },
+        { id: 'o_tuogufengzhua', cat: 'offal', name: '脱骨无骨凤爪', desc: '免吐骨，吸满汤汁胶质满满', hot: true, disc: true, p: [['半份', 24], ['整份', 46]] },
+        { id: 'o_tijin', cat: 'offal', name: '软糯牛蹄筋', desc: '满满胶原蛋白', disc: true, p: [['半份', 28], ['整份', 54]] },
+        { id: 'o_luhui', cat: 'offal', name: '卤味拼盘（肥肠/凤爪/鹌鹑蛋等）', desc: '一次尝齐多款卤味', disc: true, p: [['整份', 52]] },
+
+        // 海鲜丸滑扩展 (+17)
+        { id: 's_xiezixia', cat: 'seafood', name: '蟹籽虾滑 / 鱼籽虾滑', desc: '满口爆珠颗粒感，升级必点', hot: true, disc: true, p: [['半份', 36], ['整份', 68]] },
+        { id: 's_fudai', cat: 'seafood', name: '爆浆鱼籽福袋', desc: '小红书高赞必点 · 外皮Q弹咬开爆鱼籽', hot: true, disc: true, p: [['半份', 16], ['整份', 30]] },
+        { id: 's_cuiwan', cat: 'seafood', name: '脆鲩鱼片（脆皖鱼）', desc: '久煮不散极度脆弹', hot: true, disc: true, p: [['半份', 22], ['整份', 42]] },
+        { id: 's_heiyu', cat: 'seafood', name: '鲜切黑鱼片（乌鱼片）', desc: '无小刺嫩滑，配酸汤/番茄绝佳', disc: true, p: [['半份', 22], ['整份', 42]] },
+        { id: 's_baoyu', cat: 'seafood', name: '鲜活小鲍鱼', desc: '紧实弹牙鲜甜', disc: true, p: [['半份', 28], ['整份', 54]] },
+        { id: 's_shenghao', cat: 'seafood', name: '肥美鲜生蚝', desc: '饱满多汁，煮 2 分钟即鲜', disc: true, p: [['半份', 26], ['整份', 50]] },
+        { id: 's_youyuhua', cat: 'seafood', name: '鲜鱿鱼花 / 鱿鱼圈', desc: '脆爽鲜甜', disc: true, p: [['半份', 22], ['整份', 42]] },
+        { id: 's_bazhuayu', cat: 'seafood', name: '深海小章鱼（八爪鱼）', desc: 'Q 弹脆嫩', disc: true, p: [['半份', 24], ['整份', 46]] },
+        { id: 's_shanbei', cat: 'seafood', name: '海捕大螺肉 / 扇贝肉', desc: '鲜美无壳直接吃', disc: true, p: [['半份', 24], ['整份', 46]] },
+        { id: 's_qingkou', cat: 'seafood', name: '青口贝 / 鲜花蛤', desc: '给清汤提鲜一流', disc: true, p: [['半份', 20], ['整份', 38]] },
+        { id: 's_huanglading', cat: 'seafood', name: '鲜嫩黄辣丁（昂刺鱼）', desc: '肉质如蒜瓣般细腻', disc: true, p: [['半份', 24], ['整份', 46]] },
+        { id: 's_chaoshanniu', cat: 'seafood', name: '潮汕手打牛肉丸', desc: '筋道弹牙爆肉汁', disc: true, p: [['半份', 22], ['整份', 42]] },
+        { id: 's_gongcaiwan', cat: 'seafood', name: '脆脆贡菜猪肉丸', desc: '肉丸里带咔嚓贡菜粒', disc: true, p: [['半份', 18], ['整份', 34]] },
+        { id: 's_yudoufu', cat: 'seafood', name: '鱼豆腐 / 芝士鱼豆腐', desc: '软嫩吸汁', disc: true, p: [['半份', 13], ['整份', 24]] },
+        { id: 's_longxiaqiu', cat: 'seafood', name: '龙虾味球 / 蟹籽包', desc: '咬开流心爆浆', disc: true, p: [['半份', 15], ['整份', 28]] },
+        { id: 's_xiabing', cat: 'seafood', name: '鲜香虾饼', desc: '大块虾肉纤维，涮吃皆宜', disc: true, p: [['半份', 18], ['整份', 34]] },
+        { id: 's_haixianpin', cat: 'seafood', name: '海鲜拼盘', desc: '基围虾+巴沙鱼+鱿鱼+贝类组合', disc: true, p: [['整份', 78]] },
+
+        // 豆面制品扩展 (+8)
+        { id: 'b_8sdoupi', cat: 'bean', name: '8秒劲道油豆皮', desc: '只烫 8 秒！薄韧挂汁超香', hot: true, disc: true, p: [['半份', 11], ['整份', 20]] },
+        { id: 'b_moyumaodu', cat: 'bean', name: '魔芋毛肚（素毛肚）', desc: '低卡极脆爽，减脂神菜', hot: true, disc: true, p: [['半份', 13], ['整份', 24]] },
+        { id: 'b_doupinpan', cat: 'bean', name: '豆制品拼盘', desc: '腐竹+冻豆腐+千页豆腐+豆皮一次齐', disc: true, p: [['整份', 28]] },
+        { id: 'b_doufupao', cat: 'bean', name: '黄金豆腐泡（油豆腐）', desc: '一咬爆汤小心烫嘴', disc: true, p: [['半份', 10], ['整份', 18]] },
+        { id: 'b_shousidoupi', cat: 'bean', name: '手撕鲜豆皮', desc: '鲜嫩浓郁豆香', disc: true, p: [['半份', 11], ['整份', 20]] },
+        { id: 'b_niangao', cat: 'bean', name: '火锅年糕条', desc: '煮软糯叽叽，还能 DIY 奶香花生年糕', disc: true, p: [['半份', 10], ['整份', 18]] },
+        { id: 'b_laoyoutiao', cat: 'bean', name: '招牌老油条', desc: '吸满红汤或番茄汤封神', disc: true, p: [['半份', 9], ['整份', 16]] },
+        { id: 'b_doupi2', cat: 'bean', name: '脆嫩豆筋 / 素鸡片', desc: '耐煮吸味', disc: true, p: [['半份', 10], ['整份', 18]] },
+
+        // 菌菇拼盘扩展 (+8)
+        { id: 'u_xiuqiuju', cat: 'mushroom', name: '脆嫩绣球菌', desc: '颜值高极脆吸汤，海底捞必尝鲜菌', hot: true, disc: true, p: [['半份', 16], ['整份', 30]] },
+        { id: 'u_chongcao', cat: 'mushroom', name: '金黄虫草花', desc: '爽脆带清香，菌汤番茄锅绝配', hot: true, disc: true, p: [['半份', 14], ['整份', 26]] },
+        { id: 'u_lurong', cat: 'mushroom', name: '脆口鹿茸菇', desc: '久煮不烂、嘎吱脆香', disc: true, p: [['半份', 15], ['整份', 28]] },
+        { id: 'u_haixiangu', cat: 'mushroom', name: '海鲜菇 / 白玉菇', desc: '鲜甜脆嫩', disc: true, p: [['半份', 12], ['整份', 22]] },
+        { id: 'u_xieweigu', cat: 'mushroom', name: '鲜蟹味菇', desc: '滑嫩鲜美', disc: true, p: [['半份', 12], ['整份', 22]] },
+        { id: 'u_chashugu', cat: 'mushroom', name: '鲜茶树菇', desc: '菌香浓郁有嚼劲', disc: true, p: [['半份', 13], ['整份', 24]] },
+        { id: 'u_yiner', cat: 'mushroom', name: '鲜嫩银耳', desc: '满满植物胶质，爽滑解辣', disc: true, p: [['半份', 12], ['整份', 22]] },
+        { id: 'u_koumo', cat: 'mushroom', name: '鲜口蘑 / 鸡枞菌', desc: '咬开爆汁鲜蘑菇', disc: true, p: [['半份', 14], ['整份', 26]] },
+
+        // 根茎海带扩展 (+9)
+        { id: 'r_oudai', cat: 'root', name: '脆脆鲜藕带', desc: '网红必点！清甜脆嫩无渣，酸汤绝配', hot: true, disc: true, p: [['半份', 18], ['整份', 34]] },
+        { id: 'r_sunpian', cat: 'root', name: '山野鲜笋片 / 嫩竹笋', desc: '清脆山野香气', hot: true, disc: true, p: [['半份', 14], ['整份', 26]] },
+        { id: 'r_qingsun', cat: 'root', name: '青笋片（翡翠莴笋）', desc: '爽脆清甜，烫 30 秒就脆', disc: true, p: [['半份', 11], ['整份', 20]] },
+        { id: 'r_haidaijie', cat: 'root', name: '鲜海带结', desc: '厚实软糯', disc: true, p: [['半份', 10], ['整份', 18]] },
+        { id: 'r_nangua', cat: 'root', name: '贝贝南瓜 / 甜南瓜片', desc: '煮粉绵甜', disc: true, p: [['半份', 10], ['整份', 18]] },
+        { id: 'r_yutou', cat: 'root', name: '荔浦芋头 / 软糯小芋头', desc: '煮绵入口即化', disc: true, p: [['半份', 11], ['整份', 20]] },
+        { id: 'r_huluobo', cat: 'root', name: '甜胡萝卜片', desc: '清甜解腻', disc: true, p: [['半份', 9], ['整份', 16]] },
+        { id: 'r_fanqie', cat: 'root', name: '鲜番茄片（下锅提鲜）', desc: '丢进清水/番茄锅瞬间加浓', disc: true, p: [['半份', 9], ['整份', 16]] },
+        { id: 'r_fensi', cat: 'root', name: '水晶粉丝 / 龙口粉丝', desc: '自制酸辣粉灵魂搭档', disc: true, p: [['半份', 9], ['整份', 16]] },
+
+        // 时令绿叶扩展 (+6)
+        { id: 'v_baicai', cat: 'leaf', name: '大白菜 / 黄心白菜', desc: '煮软清甜，煮寿喜锅绝配', disc: true, p: [['半份', 9], ['整份', 16]] },
+        { id: 'v_xiangcai', cat: 'leaf', name: '鲜香菜（火锅涮菜份）', desc: '香菜党狂喜，辣锅烫 5 秒', disc: true, p: [['半份', 10], ['整份', 18]] },
+        { id: 'v_doumiao', cat: 'leaf', name: '鲜嫩豆苗', desc: '清脆嫩绿', disc: true, p: [['半份', 12], ['整份', 22]] },
+        { id: 'v_kongxin', cat: 'leaf', name: '空心菜 / 鸡毛菜', desc: '爽脆时蔬', disc: true, p: [['半份', 10], ['整份', 18]] },
+        { id: 'v_caixin', cat: 'leaf', name: '广东菜心 / 西洋菜', desc: '清汤绝配', disc: true, p: [['半份', 11], ['整份', 20]] },
+        { id: 'v_xilanhua', cat: 'leaf', name: '西蓝花 / 脆黄瓜片', desc: '低卡清爽', disc: true, p: [['半份', 10], ['整份', 18]] },
+
+        // 小吃甜品扩展 (+12)
+        { id: 'k_zhaniunai', cat: 'snack', name: '酥酥嫩嫩炸牛奶', desc: '新品人气王！外酥里嫩像热布丁', hot: true, disc: true, p: [['半份', 13], ['整份', 24]] },
+        { id: 'k_guokui', cat: 'snack', name: '特色酥脆锅盔（红糖/梅干菜）', desc: '外皮掉渣香酥', disc: true, p: [['1份', 14]] },
+        { id: 'k_nailao', cat: 'snack', name: '一口爆浆奶酪鱼条', desc: '拉丝芝士+鲜鱼条', disc: true, p: [['半份', 14], ['整份', 26]] },
+        { id: 'k_jianbing', cat: 'snack', name: '鸡蛋煎饼 / 葱油饼', desc: '松软喷香垫肚子', disc: true, p: [['1份', 14]] },
+        { id: 'k_xiangjiao', cat: 'snack', name: '脆皮炸香蕉', desc: '外酥内软香甜', disc: true, p: [['半份', 11], ['整份', 20]] },
+        { id: 'k_jicuigu', cat: 'snack', name: '椒盐炸鸡脆骨 / 香酥薯球', desc: '配干碟超下酒', disc: true, p: [['1份', 22]] },
+        { id: 'k_mocham', cat: 'snack', name: '生椰抹茶雪花冰', desc: '甜品不参与 6.9 折', disc: false, p: [['1份', 19]] },
+        { id: 'k_heitaobing', cat: 'snack', name: '黑糖珍珠牛乳冰', desc: '甜品不参与 6.9 折', disc: false, p: [['1份', 18]] },
+        { id: 'k_mousse', cat: 'snack', name: '限定造型慕斯蛋糕（白桃/蜜瓜等）', desc: '高颜值网红甜品 · 不参折', disc: false, p: [['1份', 18]] },
+        { id: 'k_mashu', cat: 'snack', name: '爆浆麻薯 / 焦糖布丁', desc: '甜品不参与 6.9 折', disc: false, p: [['1份', 14]] },
+        { id: 'k_shuangpinai', cat: 'snack', name: '红豆双皮奶 / 椰奶冻', desc: '甜品不参与 6.9 折', disc: false, p: [['1份', 14]] },
+        { id: 'k_tu', cat: 'snack', name: '酸奶小兔 / 招牌甜品杯', desc: '甜品不参与 6.9 折', disc: false, p: [['1份', 16]] },
+
+        // 主食粉面扩展 (+6)
+        { id: 't_daoxiao', cat: 'staple', name: '手工刀削面 / 菠菜鲜面', desc: '筋道挂汤', disc: true, p: [['1份', 10]] },
+        { id: 't_wudong', cat: 'staple', name: '日式 Q 弹乌冬面', desc: '配寿喜锅或番茄锅绝了', disc: true, p: [['1份', 11]] },
+        { id: 't_niuchaofan', cat: 'staple', name: '牛肉炒饭 / 扬州炒饭', desc: '锅气十足', disc: true, p: [['1份', 22]] },
+        { id: 't_banmian', cat: 'staple', name: '葱油干拌面 / 炸酱面', desc: '碳水快乐', disc: true, p: [['1份', 14]] },
+        { id: 't_shougan', cat: 'staple', name: '鲜手擀面', desc: '爽滑耐煮', disc: true, p: [['1份', 9]] },
+        { id: 't_xinlamian', cat: 'staple', name: '韩式辛拉面 / 年糕拉面', desc: '煮辣锅芝士绝配', disc: true, p: [['1份', 10]] },
+
+        // 酒水小料扩展 (+9)
+        { id: 'd_molitea', cat: 'drink', name: '七窨茉莉现制奶茶', desc: '海底捞高口碑现摇奶茶 · 不参折', hot: true, disc: false, p: [['1杯', 16]] },
+        { id: 'd_taotea', cat: 'drink', name: '白桃乌龙现制奶茶', desc: '清新果香乌龙 · 不参折', disc: false, p: [['1杯', 16]] },
+        { id: 'd_hongtea', cat: 'drink', name: '初焙红茶 / 碧螺春现制奶茶', desc: '解腻茶底 · 不参折', disc: false, p: [['1杯', 16]] },
+        { id: 'd_lemontea', cat: 'drink', name: '手打鸭屎香柠檬茶 / 莓莓果茶', desc: '爆打解腻 · 不参折', disc: false, p: [['1杯', 15]] },
+        { id: 'd_yangzhidrink', cat: 'drink', name: '杨枝甘露饮品杯', desc: '饮品不参与 6.9 折', disc: false, p: [['1杯', 16]] },
+        { id: 'd_wanglaoji', cat: 'drink', name: '王老吉 / 加多宝 / 冰红茶', desc: '饮品不参与 6.9 折', disc: false, p: [['1罐', 7]] },
+        { id: 'd_juice', cat: 'drink', name: '鲜榨西瓜汁 / 橙汁 / 芒果汁', desc: '鲜榨饮品不参与 6.9 折', disc: false, p: [['1扎', 32]] },
+        { id: 'd_zhapi', cat: 'drink', name: '海底捞鲜酿原浆扎啤', desc: '酒水不参与 6.9 折', disc: false, p: [['1扎', 36]] },
+        { id: 'd_guojiu', cat: 'drink', name: '微醺梅子酒 / 荔枝果酒', desc: '酒水不参与 6.9 折', disc: false, p: [['1瓶', 22]] }
       ];
 
       const STORAGE_KEY = 'hdl_full_menu_v2';
       const SESSION_KEY = 'hdl_full_menu_v2_ss';
-      const APP_VERSION = '20261206-07';
+      const APP_VERSION = '20261206-08';
       const MAX_DISCOUNT_YUAN = 1000;
 
-      // Deterministic flat slot table for lossless Base36 Uppercase share code (183 slots <= 216)
+      // Deterministic flat slot table for lossless Base36 Uppercase share code (supports up to 432 portion slots in 2 chars/dish!)
       const SLOT_KEYS = [];
       const SLOT_INDEX = {};
       for (const item of MENU) {
@@ -2355,13 +2527,14 @@
         return sum.toString(36).toUpperCase();
       }
 
+      // v8 format: 'H' + 2-char hdr + N*2-char items (slot*3 + (chunk-1), up to 432 slots!) + 1-char checksum
       function encodeShareCode(st) {
         const diners = Math.min(20, Math.max(1, Number(st.diners) || 2));
-        const rIdx = Math.max(0, RATE_PRESETS.indexOf(st.rate)); // 0,1,2
+        const rIdx = Math.max(0, RATE_PRESETS.indexOf(st.rate));
         const sFlag = st.sauceDisc ? 1 : 0;
-        const tIdx = Math.max(0, TIER_PRESETS.indexOf(st.tier)); // 0,1,2
-        const hdr = (((diners - 1) * 3 + rIdx) * 2 + sFlag) * 3 + tIdx; // 0..359 < 1296
-        let payload = toB36(hdr, 2);
+        const tIdx = Math.max(0, TIER_PRESETS.indexOf(st.tier));
+        const hdr = (((diners - 1) * 3 + rIdx) * 2 + sFlag) * 3 + tIdx;
+        let payload = 'H' + toB36(hdr, 2);
 
         const entries = Object.entries(st.picks || {})
           .filter(([k, q]) => q > 0 && SLOT_INDEX[k] !== undefined)
@@ -2371,22 +2544,28 @@
           let rem = Math.min(30, Math.floor(qRaw));
           const sIdx = SLOT_INDEX[k];
           while (rem > 0) {
-            const chunk = Math.min(6, rem);
-            payload += toB36(sIdx * 6 + (chunk - 1), 2);
+            const chunk = Math.min(3, rem);
+            payload += toB36(sIdx * 3 + (chunk - 1), 2);
             rem -= chunk;
           }
         }
         return payload + calcChecksum(payload);
       }
 
+      // Backward-compatible decoder: supports BOTH v8 ('H' prefix, *3) and v7 (0-9 prefix, *6)
       function decodeShareCode(raw) {
         const clean = String(raw || '').toUpperCase().replace(/[^0-9A-Z]/g, '');
-        if (clean.length < 3 || (clean.length - 1) % 2 !== 0) return null;
+        if (clean.length < 3) return null;
         const payload = clean.slice(0, -1);
         const chk = clean.slice(-1);
         if (calcChecksum(payload) !== chk) return null;
 
-        let hdr = parseInt(payload.slice(0, 2), 36);
+        const isV8 = payload[0] === 'H';
+        const body = isV8 ? payload.slice(1) : payload;
+        const mult = isV8 ? 3 : 6;
+        if (body.length < 2 || body.length % 2 !== 0) return null;
+
+        let hdr = parseInt(body.slice(0, 2), 36);
         if (!isFinite(hdr) || hdr < 0 || hdr >= 360) return null;
         const tIdx = hdr % 3; hdr = Math.floor(hdr / 3);
         const sFlag = hdr % 2; hdr = Math.floor(hdr / 2);
@@ -2395,11 +2574,11 @@
         if (diners < 1 || diners > 20) return null;
 
         const picks = {};
-        for (let i = 2; i < payload.length; i += 2) {
-          const v = parseInt(payload.slice(i, i + 2), 36);
+        for (let i = 2; i < body.length; i += 2) {
+          const v = parseInt(body.slice(i, i + 2), 36);
           if (!isFinite(v)) return null;
-          const sIdx = Math.floor(v / 6);
-          const chunk = (v % 6) + 1;
+          const sIdx = Math.floor(v / mult);
+          const chunk = (v % mult) + 1;
           const key = SLOT_KEYS[sIdx];
           if (!key) return null;
           picks[key] = (picks[key] || 0) + chunk;
@@ -2756,6 +2935,7 @@
         search: '',
         diners: 2,
         picks: {},          // `${id}::${pIdx}` -> qty
+        customDishes: [],   // { id, name, price, disc, qty }
         overrides: {},      // `${id}::${pIdx}` -> custom original price
         guideTab: 'combos', // 'combos' | 'pots' | 'sauces' | 'hacks'
         expandedCombo: 'save2',
@@ -2909,6 +3089,15 @@
               nonDiscLines.push(line);
             }
           });
+        }
+
+        for (const cd of (state.customDishes || [])) {
+          if (!cd || cd.qty <= 0) continue;
+          totalQty += cd.qty;
+          const orig = r2(cd.price * cd.qty);
+          const line = { key: cd.id, name: cd.name, label: '门店自填', unit: cd.price, qty: cd.qty, orig, discOk: !!cd.disc };
+          if (cd.disc) { discOrig = r2(discOrig + orig); discLines.push(line); }
+          else { nonDiscOrig = r2(nonDiscOrig + orig); nonDiscLines.push(line); }
         }
 
         const totalOrig = r2(discOrig + nonDiscOrig);
@@ -3073,7 +3262,14 @@
         }
 
         if (shownTotal === 0) {
-          html = `<div class="empty">没搜到相关菜品，换个简称试试（比如「肥牛」「毛肚」「土豆」「虾滑」）</div>`;
+          html = `
+            <div class="empty">
+              <div>全库 ${MENU.length} 道菜里没搜到「${state.search.replace(/[<>&]/g, '')}」</div>
+              <div style="margin-top:10px;">
+                <button class="btn-fill" data-quick-open="custom" data-prefill="${state.search.replace(/["<>&]/g, '')}" type="button" style="height:38px;padding:0 16px;border-radius:10px;font-size:13.5px;font-weight:750;">➕ 2秒自填「${state.search.replace(/[<>&]/g, '')}」原价并算 6.9 折</button>
+              </div>
+            </div>
+          `;
         }
 
         pane.innerHTML = html;
@@ -3401,7 +3597,7 @@
         }
         const qOpen = e.target.closest('[data-quick-open]');
         if (qOpen) {
-          handleQuickOpen(qOpen.dataset.quickOpen);
+          handleQuickOpen(qOpen.dataset.quickOpen, qOpen.dataset.prefill || '');
           return;
         }
         const qt = e.target.closest('[data-quick-timer]');
@@ -4164,8 +4360,57 @@
         if (e.target.id === 'rulesModal') toggleModal('rulesModal', false);
       });
 
+      // Custom Store Dish Modal Logic
+      let cdDisc = true;
+      function updateCdPreview() {
+        const v = parseFloat((document.getElementById('cdPriceInput').value || '').replace(/[^\d.]/g, ''));
+        const el = document.getElementById('cdPreview');
+        if (!isFinite(v) || v <= 0) { el.textContent = '输入 iPad 原价后实时显示折后价'; return; }
+        const after = cdDisc && state.rate < 1 ? r2(v * state.rate) : v;
+        const sav = r2(v - after);
+        el.textContent = cdDisc && state.rate < 1
+          ? `${rateText(state.rate)} 实付 ${fmtExact(after)}（立省 ${fmtExact(sav)}）`
+          : `不参折原价：${fmtExact(v)}`;
+      }
+      function openCustomDishModal(prefillName = '') {
+        cdDisc = true;
+        document.getElementById('cdDiscToggle').classList.add('on');
+        document.getElementById('cdDiscToggle').textContent = '参折 ✓';
+        document.getElementById('cdNameInput').value = prefillName;
+        document.getElementById('cdPriceInput').value = '';
+        updateCdPreview();
+        toggleModal('customDishModal', true);
+        setTimeout(() => {
+          (prefillName ? document.getElementById('cdPriceInput') : document.getElementById('cdNameInput')).focus();
+        }, 50);
+      }
+      document.getElementById('cdPriceInput').addEventListener('input', updateCdPreview);
+      document.getElementById('cdDiscToggle').addEventListener('click', () => {
+        cdDisc = !cdDisc;
+        const b = document.getElementById('cdDiscToggle');
+        b.classList.toggle('on', cdDisc);
+        b.textContent = cdDisc ? '参折 ✓' : '不参折';
+        updateCdPreview();
+      });
+      document.getElementById('closeCustomDishBtn').addEventListener('click', () => toggleModal('customDishModal', false));
+      document.getElementById('cancelCustomDishBtn').addEventListener('click', () => toggleModal('customDishModal', false));
+      document.getElementById('customDishModal').addEventListener('click', e => {
+        if (e.target.id === 'customDishModal') toggleModal('customDishModal', false);
+      });
+      document.getElementById('saveCustomDishBtn').addEventListener('click', () => {
+        const name = (document.getElementById('cdNameInput').value || '').trim() || `门店新品 #${(state.customDishes || []).length + 1}`;
+        const price = parseFloat((document.getElementById('cdPriceInput').value || '').replace(/[^\d.]/g, ''));
+        if (!isFinite(price) || price <= 0) { showToast('请先输入有效的原价金额'); return; }
+        if (!Array.isArray(state.customDishes)) state.customDishes = [];
+        state.customDishes.push({ id: 'cd_' + Date.now(), name, price: r2(price), disc: cdDisc, qty: 1 });
+        toggleModal('customDishModal', false);
+        renderAll(false);
+        showToast(`已加入「${name}」· 折后 ${fmtMenu(cdDisc ? r2(price * state.rate) : price)}`);
+      });
+
       // Quick Feature Ribbon & Dedicated Share Modal Handlers
-      function handleQuickOpen(target) {
+      function handleQuickOpen(target, prefill = '') {
+        if (target === 'custom') { openCustomDishModal(prefill); return; }
         if (target === 'share') { openShareModal(); return; }
         if (target === 'timer') { toggleModal('timerModal', true); renderTimers(); return; }
         if (target === 'bill') {
@@ -4238,6 +4483,7 @@
 
       document.getElementById('clearPicksBtn').addEventListener('click', () => {
         state.picks = {};
+        state.customDishes = [];
         toggleModal('listModal', false);
         renderAll(false);
         showToast('已清空已挑菜品');
