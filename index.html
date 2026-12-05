@@ -420,25 +420,17 @@
     }
 
     .cat-pick-dot {
-      position: absolute;
-      top: 6px;
-      right: 6px;
-      min-width: 16px;
+      min-width: 17px;
       height: 16px;
-      padding: 0 4px;
+      padding: 0 5px;
       border-radius: 99px;
       background: var(--brand);
       color: #fff;
       font-size: 10px;
       font-weight: 750;
-      display: grid;
+      display: inline-grid;
       place-items: center;
-    }
-
-    @media (min-width: 720px) {
-      .cat-pick-dot {
-        position: static;
-      }
+      margin-top: 1px;
     }
 
     /* Right Menu List */
@@ -701,27 +693,146 @@
 
     .pop { animation: pricePop 220ms var(--ease); }
 
-    /* Optional Floating Pill (only appears when user picks >= 1 dish) */
+    /* Always-Visible Smart Bottom Bar */
     .float-dock {
       position: fixed;
-      left: 12px;
-      right: 12px;
-      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-      max-width: 620px;
+      left: 10px;
+      right: 10px;
+      bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+      max-width: 640px;
       margin: 0 auto;
       z-index: 40;
       background: var(--ink);
       color: var(--bg);
       border-radius: 16px;
-      padding: 10px 12px 10px 15px;
+      padding: 9px 10px 9px 13px;
       box-shadow: var(--shadow-dock);
-      display: none;
+      display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .float-dock.show { display: flex; }
+    .dock-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .dock-btn-ghost {
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.10);
+      color: var(--bg);
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: transform 100ms var(--ease);
+    }
+
+    html[data-theme="dark"] .dock-btn-ghost {
+      border-color: rgba(19, 17, 16, 0.25);
+      background: rgba(19, 17, 16, 0.12);
+    }
+
+    .dock-btn-ghost:active { transform: scale(0.95); }
+
+    /* Quick Feature Discovery Ribbon */
+    .quick-ribbon {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      padding: 1px 0;
+    }
+
+    .quick-ribbon::-webkit-scrollbar { display: none; }
+
+    .q-chip {
+      flex-shrink: 0;
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 99px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: transform 90ms var(--ease), background 110ms;
+    }
+
+    .q-chip.accent {
+      background: var(--surface-warm);
+      border-color: rgba(214, 51, 36, 0.28);
+      color: var(--brand);
+    }
+
+    .q-chip:active { transform: scale(0.95); }
+
+    /* Dismissible First-Time Onboarding Card */
+    .onboard-card {
+      margin: 8px 10px 4px;
+      padding: 10px 11px;
+      border-radius: 13px;
+      background: var(--surface-warm);
+      border: 1px solid rgba(214, 51, 36, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .onboard-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--brand);
+    }
+
+    .onboard-close {
+      border: 1px solid rgba(214, 51, 36, 0.25);
+      background: var(--surface);
+      color: var(--brand);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 99px;
+    }
+
+    .onboard-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--ink-2);
+      line-height: 1.45;
+    }
+
+    .onboard-steps strong { color: var(--ink); }
+
+    .onboard-inline-btn {
+      border: none;
+      background: var(--surface);
+      color: var(--brand);
+      font-size: 11.5px;
+      font-weight: 750;
+      padding: 1.5px 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(214, 51, 36, 0.22);
+      margin: 0 2px;
+    }
 
     .dock-left {
       flex: 1;
@@ -1892,6 +2003,16 @@
           <button class="search-x" id="searchClear" type="button" aria-label="清空">×</button>
         </div>
       </div>
+
+      <div class="quick-ribbon" id="quickRibbon" aria-label="快捷功能直达">
+        <button class="q-chip accent" data-quick-open="share" type="button">📥 输口令/分享</button>
+        <button class="q-chip" data-quick-open="combos" type="button">📋 懒人点菜局</button>
+        <button class="q-chip" data-quick-open="pots" type="button">🍲 清水调锅</button>
+        <button class="q-chip" data-quick-open="sauces" type="button">🥣 神仙蘸料</button>
+        <button class="q-chip" data-quick-open="hacks" type="button">🔥 隐藏吃法&要福利</button>
+        <button class="q-chip" data-quick-open="timer" type="button">⏱️ 涮菜计时</button>
+        <button class="q-chip" data-quick-open="bill" type="button">🧾 买单核账</button>
+      </div>
     </header>
 
     <div class="menu-body">
@@ -1900,17 +2021,34 @@
     </div>
   </div>
 
-  <!-- Optional Bottom Pill (Hidden until user taps + on any dish) -->
+  <!-- Always-Visible Smart Bottom Dock -->
   <div class="float-dock" id="floatDock">
     <div class="dock-left" id="openListArea" role="button" tabindex="0">
-      <div class="dock-price-line num">
-        <span class="dock-now" id="dockNow">¥0.00</span>
-        <span class="dock-old" id="dockOld">¥0.00</span>
-        <span class="dock-saved" id="dockSaved">省 ¥0</span>
+      <div class="dock-price-line num" id="dockPriceLine">
+        <span class="dock-now" id="dockNow">还没点菜</span>
+        <span class="dock-old" id="dockOld" style="display:none;">¥0.00</span>
+        <span class="dock-saved" id="dockSaved" style="display:none;">省 ¥0</span>
       </div>
-      <div class="dock-sub num" id="dockSub">已挑 0 样 · 点此看点单明细与 AA</div>
+      <div class="dock-sub num" id="dockSub">点菜名旁 + 记单，或直接导入好友口令</div>
     </div>
-    <button class="dock-btn" id="openListBtn" type="button">已挑清单</button>
+    <div class="dock-btns">
+      <button class="dock-btn-ghost" id="dockShareBtn" type="button">📥 输口令</button>
+      <button class="dock-btn" id="openListBtn" type="button">✨ 选攻略</button>
+    </div>
+  </div>
+
+  <!-- Dedicated Instant Share / Import Code Modal -->
+  <div class="backdrop" id="shareModal" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+      <div class="sheet-head">
+        <div>
+          <h2 class="sheet-title" id="shareModalTitle">🔗 方案分享码 · 一键导入</h2>
+          <div style="font-size:11.5px;color:var(--ink-3);margin-top:2px;">不用先点菜，随时粘贴好友口令或把你的搭配发出去</div>
+        </div>
+        <button class="tool-btn" id="closeShareBtn" type="button">关闭</button>
+      </div>
+      <div class="sheet-body" id="shareModalBody"></div>
+    </div>
   </div>
 
   <!-- Picked List Drawer -->
@@ -2188,7 +2326,7 @@
 
       const STORAGE_KEY = 'hdl_full_menu_v2';
       const SESSION_KEY = 'hdl_full_menu_v2_ss';
-      const APP_VERSION = '20261206-06';
+      const APP_VERSION = '20261206-07';
       const MAX_DISCOUNT_YUAN = 1000;
 
       // Deterministic flat slot table for lossless Base36 Uppercase share code (183 slots <= 216)
@@ -2627,6 +2765,7 @@
         diyRescue: null,
         freebiePicks: ['f_tomato', 'f_radish', 'f_lemon'],
         payChecks: {},
+        onboardDismissed: false,
         soundOn: true,
         theme: null
       };
@@ -2826,6 +2965,22 @@
         let html = '';
         let shownTotal = 0;
 
+        if (!q && !state.onboardDismissed) {
+          html += `
+            <section class="onboard-card" aria-label="快速上手引导">
+              <div class="onboard-head">
+                <span>👋 3 秒看懂怎么用最爽</span>
+                <button class="onboard-close" id="dismissOnboardBtn" type="button">知道了 ×</button>
+              </div>
+              <div class="onboard-steps">
+                <div><strong>① 全场变价/改实价</strong>：顶部切 6.9折/8.8折；点任意菜的 <strong>原价 ✎</strong> 可改成门店 iPad 实价</div>
+                <div><strong>② 抄作业不覆盖</strong>：点 <button class="onboard-inline-btn" data-quick-open="combos" type="button">📋 懒人点菜局</button> 可展开逐道补加；有好友代码点 <button class="onboard-inline-btn" data-quick-open="share" type="button">📥 输口令</button> 直接导入</div>
+                <div><strong>③ 开吃防煮老</strong>：点菜名旁 <strong style="color:var(--brand);">⏱ 15秒</strong> 直接开始倒计时；结账点 <button class="onboard-inline-btn" data-quick-open="bill" type="button">🧾 买单核账</button> 对实付</div>
+              </div>
+            </section>
+          `;
+        }
+
         for (const cat of CATEGORIES) {
           const items = MENU.filter(item => {
             if (item.cat !== cat.id) return false;
@@ -2927,13 +3082,26 @@
 
       function renderDock() {
         const t = computePicks();
-        const dock = document.getElementById('floatDock');
-        dock.classList.toggle('show', t.totalQty > 0);
-        if (t.totalQty === 0) return;
-
-        document.getElementById('dockNow').textContent = fmtExact(t.pay);
+        const nowEl = document.getElementById('dockNow');
         const oldEl = document.getElementById('dockOld');
         const savEl = document.getElementById('dockSaved');
+        const subEl = document.getElementById('dockSub');
+        const shareBtn = document.getElementById('dockShareBtn');
+        const mainBtn = document.getElementById('openListBtn');
+
+        if (t.totalQty === 0) {
+          nowEl.textContent = '还没点菜';
+          nowEl.style.fontSize = '15px';
+          oldEl.style.display = 'none';
+          savEl.style.display = 'none';
+          subEl.textContent = '点 + 记菜，或点右边直接导口令/看攻略';
+          shareBtn.textContent = '📥 输口令';
+          mainBtn.textContent = '📋 选攻略';
+          return;
+        }
+
+        nowEl.style.fontSize = '19px';
+        nowEl.textContent = fmtExact(t.pay);
         if (t.saved > 0) {
           oldEl.style.display = 'inline';
           oldEl.textContent = fmtExact(t.totalOrig);
@@ -2943,7 +3111,50 @@
           oldEl.style.display = 'none';
           savEl.style.display = 'none';
         }
-        document.getElementById('dockSub').textContent = `已挑 ${t.totalQty} 份 · ${state.diners}人AA约 ${fmtExact(t.per)}/人${t.capHit ? '（已达¥1000上限）' : ''}`;
+        subEl.textContent = `已挑 ${t.totalQty} 份 · ${state.diners}人AA ${fmtExact(t.per)}/人${t.capHit ? '（封顶¥1000）' : ''}`;
+        shareBtn.textContent = '🔗 分享码';
+        mainBtn.textContent = `清单(${t.totalQty})`;
+      }
+
+      function openShareModal() {
+        const t = computePicks();
+        const curCode = t.totalQty > 0 ? encodeShareCode(state) : '';
+        const body = document.getElementById('shareModalBody');
+        body.innerHTML = `
+          <div class="share-card" style="margin-bottom:12px;">
+            <div style="font-size:13.5px;font-weight:800;">📥 导入好友发来的方案分享码</div>
+            <div style="font-size:12px;color:var(--ink-3);">把全大写字母数字码粘进来：选「合并」只补你没点的，选「替换」直接照搬对方整套</div>
+            <div class="import-row">
+              <input class="import-input" id="modalImportInput" type="text" placeholder="粘贴或输入全大写分享码…" autocapitalize="characters" autocorrect="off" />
+            </div>
+            <div class="share-actions">
+              <button class="share-btn" data-smodal-import="merge" type="button">+ 合并进我的单</button>
+              <button class="share-btn primary" data-smodal-import="replace" type="button">覆盖导入整套</button>
+            </div>
+          </div>
+
+          <div class="share-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <span style="font-size:13.5px;font-weight:800;">📤 把我当前点好的菜分享给别人</span>
+              <span style="font-size:11.5px;color:var(--ink-3);">${curCode ? `${t.totalQty}份 · ${curCode.length}位大写码` : '当前未点菜'}</span>
+            </div>
+            ${curCode ? `
+              <div class="code-display">${curCode}</div>
+              <div class="share-actions">
+                <button class="share-btn" data-smodal-copy="code" type="button">复制分享码</button>
+                <button class="share-btn primary" data-smodal-copy="link" type="button">复制直达链接</button>
+              </div>
+              <div style="font-size:11.5px;color:var(--ink-3);">提示：发「直达链接」给微信好友，对方点开不用粘贴会自动导入！</div>
+            ` : `
+              <div style="font-size:12.5px;color:var(--ink-2);line-height:1.5;">你还没点菜呢～先在菜单点几样 <strong>+</strong>，或者点下面直接挑一套热门点菜局，这里就会立刻生成你的专属大写分享码！</div>
+              <button class="share-btn primary" data-smodal-goto-combos="1" type="button" style="width:100%;">去「📋 懒人点菜局」先挑几道 ›</button>
+            `}
+          </div>
+        `;
+        toggleModal('shareModal', true);
+        if (!curCode) {
+          setTimeout(() => { const inp = document.getElementById('modalImportInput'); if (inp) inp.focus(); }, 60);
+        }
       }
 
       function renderReceiptModal() {
@@ -3180,8 +3391,19 @@
         });
       }, { passive: true });
 
-      // Dish Pane Delegation (+ / - / Edit Price / Sauce Disc Toggle / DIY Easter Egg / Quick Cook Timer)
+      // Dish Pane Delegation (+ / - / Edit Price / Sauce Disc Toggle / DIY Easter Egg / Quick Cook Timer / Onboarding)
       dishPane.addEventListener('click', e => {
+        if (e.target.closest('#dismissOnboardBtn')) {
+          state.onboardDismissed = true;
+          saveState();
+          renderMenu();
+          return;
+        }
+        const qOpen = e.target.closest('[data-quick-open]');
+        if (qOpen) {
+          handleQuickOpen(qOpen.dataset.quickOpen);
+          return;
+        }
         const qt = e.target.closest('[data-quick-timer]');
         if (qt) {
           startCookTimer(qt.dataset.quickTimer, Number(qt.dataset.sec));
@@ -3942,13 +4164,66 @@
         if (e.target.id === 'rulesModal') toggleModal('rulesModal', false);
       });
 
+      // Quick Feature Ribbon & Dedicated Share Modal Handlers
+      function handleQuickOpen(target) {
+        if (target === 'share') { openShareModal(); return; }
+        if (target === 'timer') { toggleModal('timerModal', true); renderTimers(); return; }
+        if (target === 'bill') {
+          openList();
+          setTimeout(() => {
+            const bv = document.getElementById('bvTotal');
+            if (bv) { bv.scrollIntoView({ behavior: 'smooth', block: 'center' }); bv.focus(); }
+          }, 80);
+          return;
+        }
+        if (['combos', 'pots', 'sauces', 'hacks'].includes(target)) {
+          openDiyModal(target);
+        }
+      }
+
+      document.getElementById('quickRibbon').addEventListener('click', e => {
+        const btn = e.target.closest('[data-quick-open]');
+        if (btn) handleQuickOpen(btn.dataset.quickOpen);
+      });
+
+      document.getElementById('dockShareBtn').addEventListener('click', openShareModal);
+      document.getElementById('closeShareBtn').addEventListener('click', () => toggleModal('shareModal', false));
+      document.getElementById('shareModal').addEventListener('click', e => {
+        if (e.target.id === 'shareModal') toggleModal('shareModal', false);
+      });
+      document.getElementById('shareModalBody').addEventListener('click', e => {
+        const imp = e.target.closest('[data-smodal-import]');
+        if (imp) {
+          const inp = document.getElementById('modalImportInput');
+          if (inp && importCodeFlow(inp.value, imp.dataset.smodalImport)) toggleModal('shareModal', false);
+          return;
+        }
+        const cp = e.target.closest('[data-smodal-copy]');
+        if (cp) {
+          const code = encodeShareCode(state);
+          if (cp.dataset.smodalCopy === 'code') copyStr(code, `已复制分享码：${code}`);
+          else copyStr(buildShareUrl(code), '已复制方案直达链接，发微信点开自动导入！');
+          return;
+        }
+        if (e.target.closest('[data-smodal-goto-combos]')) {
+          toggleModal('shareModal', false);
+          openDiyModal('combos');
+        }
+      });
+
       // Picked List Modal
       function openList() {
         renderReceiptModal();
         toggleModal('listModal', true);
       }
-      document.getElementById('openListBtn').addEventListener('click', openList);
-      document.getElementById('openListArea').addEventListener('click', openList);
+      document.getElementById('openListBtn').addEventListener('click', () => {
+        if (computePicks().totalQty === 0) openDiyModal('combos');
+        else openList();
+      });
+      document.getElementById('openListArea').addEventListener('click', () => {
+        if (computePicks().totalQty === 0) openShareModal();
+        else openList();
+      });
       document.getElementById('closeListBtn').addEventListener('click', () => toggleModal('listModal', false));
       document.getElementById('listModal').addEventListener('click', e => {
         if (e.target.id === 'listModal') toggleModal('listModal', false);
@@ -4058,6 +4333,7 @@
       else if (location.hash === '#sauces') openDiyModal('sauces');
       else if (location.hash === '#hacks') openDiyModal('hacks');
       else if (location.hash === '#timer') { toggleModal('timerModal', true); renderTimers(); }
+      else if (location.hash === '#share') openShareModal();
       setTimeout(checkForNewVersion, 4000);
     })();
   </script>
